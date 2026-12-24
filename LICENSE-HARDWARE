@@ -1,0 +1,33 @@
+Open Hardware License Notice — hv-probe-15kv
+=============================================
+
+Hardware design files in this repository (hw/, mech/, mfg/) are published
+as permissive open-source reference hardware intended for study, modification,
+and independent prototyping, subject to the full disclaimer in SAFETY.md and
+the warranty exclusion below.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of these hardware design files to study, copy, modify, fabricate, and
+distribute them, provided that:
+  1. This notice and SAFETY.md are retained with all copies or substantial
+     portions of the design.
+  2. Any modified or distributed version clearly indicates that it is NOT
+     safety-certified and NOT endorsed by the original authors.
+  3. The design is provided "AS IS" without warranty or certification of any
+     kind.
+
+DISCLAIMER OF WARRANTY AND LIABILITY:
+THESE HARDWARE FILES ARE PROVIDED "AS IS" AND "WITH ALL FAULTS". THE AUTHORS
+AND CONTRIBUTORS EXPRESSLY DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, SAFETY,
+ACCURACY, AND NON-INFRINGEMENT. THE AUTHORS DO NOT CERTIFY, WARRANT, OR
+SIGN OFF ON ANY ELECTRICAL, THERMAL, MECHANICAL, OR SAFETY PERFORMANCE.
+IN NO EVENT SHALL THE AUTHORS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING
+INJURY, DEATH, OR EQUIPMENT DAMAGE) ARISING IN ANY WAY OUT OF THE USE OF
+THESE DESIGN FILES.
+
+Note: Software, simulation, and automation scripts in tools/ remain under
+the MIT License in LICENSE.
+(For formal corporate/commercial derivatives, adopting the full official
+CERN-OHL-P v2 text from https://ohwr.org/cern_ohl_p_v2.txt is recommended.)

@@ -6,7 +6,10 @@
 **קבצים שנבדקו:** [hv-probe-15kv_gerber.zip](file:///C:/Repos/hv-probe-15kv/mfg/jlcpcb/hv-probe-15kv_gerber.zip), [hv-probe-15kv_bom.csv](file:///C:/Repos/hv-probe-15kv/mfg/jlcpcb/hv-probe-15kv_bom.csv), [hv-probe-15kv_cpl.csv](file:///C:/Repos/hv-probe-15kv/mfg/jlcpcb/hv-probe-15kv_cpl.csv), [bom_draft.csv](file:///C:/Repos/hv-probe-15kv/mfg/bom_draft.csv)
 **מחסנית שכבות (Stackup):** 4 שכבות תקני של `JLCPCB` (`JLC04161H-7628`, מרחק `L1–L2 = 0.21 mm`, עובי כולל `1.6 mm`).
 
-## פסק דין: ✅ מוכן לייצור (`4-Layer`, `100% SMD Economic PCBA` ב-`JLCPCB`)
+## פסק דין: ✅ מוכן לייצור אב-טיפוס ניסיוני (`4-Layer`, `100% SMD Economic PCBA` ב-`JLCPCB` — ללא אישור בטיחות / ללא חתימה על ביצועים)
+
+> [!CAUTION]
+> אישור זה מתייחס **לתקינות קבצי ה-PCB/Gerber/BOM/CPL לייצור אב-טיפוס בלבד** — ואינו מהווה אישור בטיחות, תקינה (`UL`/`CE`/`IEC 61010`), או חתימה על ביצועי הפרוב בפועל. ראה [SAFETY.md](../SAFETY.md).
 
 ---
 

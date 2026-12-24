@@ -1,25 +1,26 @@
-# hv-probe-15kv — Open-Source 15 kV / ≥100 MHz Passive HV Probe
+# hv-probe-15kv — Experimental Open-Source 15 kV Passive HV Probe Reference Design
 
-An open-source, manufacturing-ready passive high-voltage oscilloscope probe rated up to **15 kV** (DC/peak, **22.5 kV** Hipot) with **≥100 MHz (-3 dB)** bandwidth, **1000:1** default attenuation (plus an optional **2000:1** mode for scopes with lower input voltage limits), designed in **EasyEDA Pro** for low-cost **100% SMD JLCPCB Economic PCBA**.
+> **⚠️ DANGER — EXPERIMENTAL, EDUCATIONAL & UNCERTIFIED (`v0.1-experimental`)**
+> **Simulated only — NOT bench-verified on physical hardware. NO `UL` / `CE` / `IEC 61010` / `CAT` certification.**
+> High voltage (`15 kV` design target / `22.5 kV` Hipot target) **can kill**. Do **NOT** use on AC mains, medical, or life-safety circuits. Read **[SAFETY.md](SAFETY.md)** before downloading, building, or energizing anything. All files are provided **"AS IS"** with zero warranty or performance sign-off.
 
-> **⚠️ DANGER — HIGH VOLTAGE SAFETY DISCLAIMER**
-> This project involves **lethal voltages (15 kV working / 22.5 kV Hipot)**. It is **not** UL/IEC 61010 certified. Build, pot, test, and operate this probe **only** if you are qualified to work safely with high-voltage equipment, use proper vacuum silicone potting, verify insulation with a Hipot test before use, and take full responsibility for your own safety and equipment. The authors accept no liability for injury, death, or equipment damage.
+An open-source passive high-voltage oscilloscope probe **reference design** targeting up to `15 kV` (DC/peak) and `≥100 MHz (-3 dB)` bandwidth with `1000:1` nominal attenuation (plus optional DNP `2000:1` pads), created in **EasyEDA Pro** for **100% SMD JLCPCB Economic PCBA**.
 
 ---
 
-## Key Specifications
+## Simulated Design Targets (Not Guaranteed / Not Bench-Verified)
 
-| Parameter | Default (`1000:1`) | Optional (`2000:1` DNP) | Notes |
+| Parameter | Default (`1000:1`) | Optional (`2000:1` DNP) | Basis |
 | :--- | :---: | :---: | :--- |
-| **Max Working Voltage** | `15 kV` DC / peak | `15 kV` DC / peak | `12 × 3 kV` divider stack (`42%` derating) |
-| **Hipot Test Voltage** | `22.5 kV` (60 s) | `22.5 kV` (60 s) | Vacuum silicone potted |
-| **Output Voltage (@ 15 kV)** | `15 V` | `7.5 V` | Into `1 MΩ ‖ 15 pF` scope |
-| **Bandwidth (-3 dB, Post-Layout)** | `126.2 MHz` | `119.1 MHz` | `ngspice` with FEM-extracted parasitics |
-| **Rise Time (`10–90%`, Post-Layout)** | `2.97 ns` | `3.05 ns` | `Rtip = 300 Ω` (`3 × 100 Ω 2512`) |
-| **Step Overshoot (Post-Layout)** | `5.48%` | `3.26%` | `< 4.5%` achievable with `RD = 15 Ω` |
-| **Input Impedance** | `120 MΩ ‖ 2.75 pF` | `120 MΩ ‖ 2.75 pF` | `125 µA` @ `15 kV DC` |
-| **Peak Field in Air (@ 15 kV)** | `1.585 kV/mm` | `1.585 kV/mm` | `2.378 kV/mm` @ `22.5 kV` Hipot (`< 3.0 kV/mm`) |
-| **Thermal Rise (@ 15 kV DC)** | `ΔT = 16.6 °C` | `ΔT = 16.6 °C` | `1.875 W` total dissipation |
+| **Target Working Voltage** | `15 kV` DC / peak | `15 kV` DC / peak | Design target (`12 × 3 kV` parts, `42%` derating) |
+| **Target Hipot Test** | `22.5 kV` (60 s) | `22.5 kV` (60 s) | Requires builder-verified vacuum silicone potting |
+| **Nominal Output (@ 15 kV)** | `15 V` | `7.5 V` | Into `1 MΩ ‖ 15 pF` scope |
+| **Bandwidth (-3 dB)** | `126.2 MHz` | `119.1 MHz` | *Simulated* (`ngspice`, FEM-extracted parasitics) |
+| **Rise Time (`10–90%`)** | `2.97 ns` | `3.05 ns` | *Simulated* (`Rtip = 300 Ω`) |
+| **Step Overshoot** | `5.48%` | `3.26%` | *Simulated* (`< 4.5%` modeled with `RD = 15 Ω`) |
+| **Input Impedance** | `120 MΩ ‖ 2.75 pF` | `120 MΩ ‖ 2.75 pF` | Nominal component values (`125 µA` @ `15 kV DC`) |
+| **Modeled Field in Air (@ 15 kV)** | `1.585 kV/mm` | `1.585 kV/mm` | *Simulated* 2D axisymmetric FEM (`2.378 kV/mm` @ `22.5 kV`) |
+| **Modeled Thermal Rise (@ 15 kV DC)** | `ΔT = 16.6 °C` | `ΔT = 16.6 °C` | *Simulated* (`1.875 W` total dissipation) |
 
 ---
 
@@ -31,22 +32,25 @@ An open-source, manufacturing-ready passive high-voltage oscilloscope probe rate
 
 ---
 
-## Ordering from JLCPCB (100% SMD Economic PCBA)
+## Prototyping Fabrication Files (`JLCPCB` 100% SMD)
 
-Upload the three files from [`mfg/jlcpcb/`](mfg/jlcpcb/) directly to JLCPCB:
+Files in [`mfg/jlcpcb/`](mfg/jlcpcb/) passed automated EasyEDA Pro DRC (`0` errors, `0` ratlines) and geometric Gerber checks for **experimental prototype fabrication only**:
 
-1. **Gerbers:** `mfg/jlcpcb/hv-probe-15kv_gerber.zip` (2-layer `FR4`, `1.6 mm`, `253 × 26 mm`, 12 milled isolation slots)
+1. **Gerbers:** `mfg/jlcpcb/hv-probe-15kv_gerber.zip` (`253 × 26 mm`, milled isolation slots — see [`mfg/manufacturing_review.md`](mfg/manufacturing_review.md) for current stackup/Rev details)
 2. **BOM:** `mfg/jlcpcb/hv-probe-15kv_bom.csv` (10 SMD line items: **4 Basic + 6 Extended**)
-3. **CPL:** `mfg/jlcpcb/hv-probe-15kv_cpl.csv` (47 clean SMD placements; DNP/THT parts removed)
+3. **CPL:** `mfg/jlcpcb/hv-probe-15kv_cpl.csv` (47 SMD placements; DNP/THT parts removed)
 
-**Estimated JLCPCB Cost (5 PCBs + 5 SMD-assembled boards):** **~$109–$128** (~**$22–$26** per assembled PCB including shipping).
-Hand-solder **2 THT parts** after delivery:
+**Rough JLCPCB Prototype Estimate (5 PCBs + 5 SMD boards):** **~$109–$128** (~**$22–$26**/board incl. shipping).
+Builder hand-solders **2 THT parts** (and is solely responsible for verification):
 - `RV1`: `20 kΩ` multi-turn trimmer (`Bourns 3296W-1-203LF`, LCSC `C34845`)
 - `J1`: `50 Ω` right-angle BNC (`BNC-KYWE-295-W4-N`, LCSC `C41416668`)
 
-### Before-Order Checklist
-- Verify live stock of `R1–R12` (`C2073549`, `Bourns CHV2512-FX-1005ELF`); if out of stock, substitute any in-stock **2512, 10 MΩ, 1%, 1 W, 3 kV** HV resistor.
-- Confirm orientation of `CT1` (`Murata TZB4R500AB10R00` trimmer) in the JLCPCB 3D Placement Preview.
+### Known Open Items (Builder Must Verify)
+- Check live stock of `R1–R12` (`C2073549`, `Bourns CHV2512-FX-1005ELF`); substitute an equivalent **2512, 10 MΩ, 1%, 1 W, 3 kV** HV resistor if out of stock.
+- Confirm orientation of `CT1` (`Murata TZB4R500AB10R00`) in the JLCPCB 3D Preview before ordering.
+- Sync `mech/probe_enclosure.py` tube length (`168 mm → 205 mm`) to match final PCB neck length before CNC machining.
+- Consider adding permanent **`DANGER: 15 kV — EXPERIMENTAL / UNCERTIFIED`** silkscreen marking on the PCB/enclosure.
+- **No physical prototype has been built or bench-tested yet.**
 
 ---
 
@@ -54,40 +58,33 @@ Hand-solder **2 THT parts** after delivery:
 
 | Directory | Contents |
 | :--- | :--- |
-| [`docs/`](docs/) | Technical specification (`spec.md`) and design plan (`implementation_plan.md`) |
+| [`SAFETY.md`](SAFETY.md) | Mandatory HV safety notice, prohibitions, and builder responsibility terms |
+| [`docs/`](docs/) | Technical spec (`spec.md`) and design plan (`implementation_plan.md`) |
 | [`hw/easyeda/hv-probe-15kv/`](hw/easyeda/hv-probe-15kv/) | Native **EasyEDA Pro** project (`.eprj3`, schematic, PCB, panel) |
-| [`mfg/jlcpcb/`](mfg/jlcpcb/) | Ready-to-order JLCPCB Gerber/BOM/CPL package |
-| [`mfg/`](mfg/) | Full BOM draft, manufacturing review (`manufacturing_review.md`), potting & test procedures |
-| [`mech/`](mech/) | Parametric `build123d` enclosure (`probe_enclosure.py`), `STEP`/`STL`/`SVG` outputs |
-| [`sim/`](sim/) | `ngspice` SPICE netlists/results/Monte Carlo + 2D axisymmetric electrostatic/thermal FEM |
-| [`tools/`](tools/) | EasyEDA Pro automation scripts, Gerber verification (`verify_gerbers.py`), simulation scripts |
+| [`mfg/jlcpcb/`](mfg/jlcpcb/) | Prototype JLCPCB Gerber/BOM/CPL files |
+| [`mfg/`](mfg/) | Draft BOM, PCB file review (`manufacturing_review.md`), potting & test notes |
+| [`mech/`](mech/) | Parametric `build123d` enclosure (`probe_enclosure.py`), `STEP`/`STL`/`SVG` |
+| [`sim/`](sim/) | `ngspice` SPICE results + 2D axisymmetric electrostatic/thermal FEM |
+| [`tools/`](tools/) | EasyEDA Pro automation, Gerber checker (`verify_gerbers.py`), sim scripts |
 
 ---
 
-## Open-Source Status & Roadmap
+## Licensing & No Commercial Warranty
 
-This design is **simulation- and DRC-verified** (`0` DRC errors, `0` ratlines, verified Gerber layers). Next milestones for public v1.0 release:
-- [ ] Sync mechanical `STEP` tube length (`mech/probe_enclosure.py`: `168 mm → 205 mm`) to match final PCB neck length 1:1.
-- [ ] First physical prototype assembly, vacuum silicone potting, `22.5 kV` Hipot verification, and bench bandwidth measurement.
-- [ ] Publish measured step response plots and confirmed LCSC alternate part numbers for `R1–R12`.
-
----
-
-## License
-
-Released under the [MIT License](LICENSE) for open-source public use, modification, and fabrication. Hardware files are provided as open hardware without warranty or safety certification.
+- **Software & scripts (`tools/`):** [MIT License](LICENSE).
+- **Hardware design files (`hw/`, `mech/`, `mfg/`):** [LICENSE-HARDWARE](LICENSE-HARDWARE) (permissive open-hardware notice, **"AS IS"**, zero warranty or safety certification).
+- **Not a commercial product:** No assembled units are sold or endorsed by the authors. Any commercial derivative assumes full product-liability and regulatory compliance responsibility.
 
 ---
 
 <div dir="rtl" style="direction: rtl; text-align: right;">
 
-### תקציר בעברית
+### תקציר בעברית (`v0.1-experimental`)
 
-פרוב מדידה פסיבי בקוד פתוח למתח גבוה עד **`15 kV`** (`22.5 kV` Hipot) ברוחב סרט **`≥ 100 MHz`**, יחס חלוקה **`1000:1`** (עם אופציית **`2000:1`** להנחתה נוספת), מתוכנן ב-`EasyEDA Pro` להזמנת **`100% SMD Economic PCBA`** ב-`JLCPCB`.
+תכנון ייחוס (Reference Design) **ניסיוני ולימודי בקוד פתוח** לפרוב פסיבי למתח גבוה עד יעד של **`15 kV`** (`22.5 kV` Hipot) ברוחב סרט משוער **`≥ 100 MHz`**, מבוסס **סימולציות בלבד** (`ngspice` + FEM).
 
-- **אזהרת בטיחות:** מדובר במתחים מסכני חיים (`15 kV` / `22.5 kV`). אין לפרויקט תקן UL/IEC 61010 — הבנייה, הפוטינג והבדיקות באחריות המשתמש המוסמך בלבד.
-- **קבצי הזמנה:** נמצאים תחת `mfg/jlcpcb/` (`gerber.zip`, `bom.csv`, `cpl.csv`).
-- **סקירת מוכנות לייצור:** [mfg/manufacturing_review.md](mfg/manufacturing_review.md) (`✅ מוכן לייצור`).
-- **נהלי פוטינג ובדיקות:** [mfg/potting_procedure.md](mfg/potting_procedure.md), [mfg/test_procedure.md](mfg/test_procedure.md).
+- **אזהרת בטיחות חובה:** קרא את [SAFETY.md](SAFETY.md) לפני כל שימוש. **אין לפרויקט תקן `UL`/`CE`/`IEC 61010`/`CAT`, הוא טרם נבדק על חומרה פיזית, ואסור לשימוש ב-`AC Mains` או ביישומים מצילי חיים.**
+- **ללא אחריות (`AS IS`):** כל קבצי התכנון, ההרכבה, הפוטינג והבדיקות הם באחריותו הבלעדית של הבונה בלבד (ראה [LICENSE-HARDWARE](LICENSE-HARDWARE) ו-[LICENSE](LICENSE)).
+- **קבצי ייצור לאב-טיפוס (`JLCPCB`):** בתיקיית `mfg/jlcpcb/` (`gerber.zip`, `bom.csv`, `cpl.csv`).
 
 </div>
