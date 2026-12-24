@@ -1,0 +1,53 @@
+Designator,Device,Footprint,Mid X,Mid Y,Ref X,Ref Y,Pad X,Pad Y,Pins,Layer,Rotation,SMD,Comment,Value,Type,Supplier,Datasheet
+C1,CC1812JKNPOEBN330,C1812,46.2mm,-4.201mm,46.2mm,-4.201mm,43.907mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C2,CC1812JKNPOEBN330,C1812,60.201mm,-4.201mm,60.201mm,-4.201mm,57.908mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C3,CC1812JKNPOEBN330,C1812,74.201mm,-4.201mm,74.201mm,-4.201mm,71.908mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C4,CC1812JKNPOEBN330,C1812,88.199mm,-4.201mm,88.199mm,-4.201mm,85.906mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C5,CC1812JKNPOEBN330,C1812,102.199mm,-4.201mm,102.199mm,-4.201mm,99.907mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C6,CC1812JKNPOEBN330,C1812,116.2mm,-4.201mm,116.2mm,-4.201mm,113.907mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C7,CC1812JKNPOEBN330,C1812,130.2mm,-4.201mm,130.2mm,-4.201mm,127.908mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C8,CC1812JKNPOEBN330,C1812,144.201mm,-4.201mm,144.201mm,-4.201mm,141.908mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C9,CC1812JKNPOEBN330,C1812,158.199mm,-4.201mm,158.199mm,-4.201mm,155.906mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C10,CC1812JKNPOEBN330,C1812,172.199mm,-4.201mm,172.199mm,-4.201mm,169.907mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C11,CC1812JKNPOEBN330,C1812,186.2mm,-4.201mm,186.2mm,-4.201mm,183.907mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+C12,CC1812JKNPOEBN330,C1812,200.2mm,-4.201mm,200.2mm,-4.201mm,197.908mm,-4.201mm,2,T,0,Yes,33pF,33pF,,LCSC,https://item.szlcsc.com/datasheet/CC1812JKNPOEBN330/2451646.html
+RD1,1206W4F100JT5E,R1206,40.5mm,-4.201mm,40.5mm,-4.201mm,39.022mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD2,1206W4F100JT5E,R1206,54.501mm,-4.201mm,54.501mm,-4.201mm,53.022mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD3,1206W4F100JT5E,R1206,68.501mm,-4.201mm,68.501mm,-4.201mm,67.022mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD4,1206W4F100JT5E,R1206,82.499mm,-4.201mm,82.499mm,-4.201mm,81.02mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD5,1206W4F100JT5E,R1206,96.5mm,-4.201mm,96.5mm,-4.201mm,95.021mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD6,1206W4F100JT5E,R1206,110.5mm,-4.201mm,110.5mm,-4.201mm,109.021mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD7,1206W4F100JT5E,R1206,124.501mm,-4.201mm,124.501mm,-4.201mm,123.022mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD8,1206W4F100JT5E,R1206,138.501mm,-4.201mm,138.501mm,-4.201mm,137.022mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD9,1206W4F100JT5E,R1206,152.499mm,-4.201mm,152.499mm,-4.201mm,151.02mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD10,1206W4F100JT5E,R1206,166.5mm,-4.201mm,166.5mm,-4.201mm,165.021mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD11,1206W4F100JT5E,R1206,180.5mm,-4.201mm,180.5mm,-4.201mm,179.021mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+RD12,1206W4F100JT5E,R1206,194.501mm,-4.201mm,194.501mm,-4.201mm,193.022mm,-4.201mm,2,T,0,Yes,10Ω,10Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/1206W4F100JT5E/18591.html
+R2A,0805W8F1203T5E,R0805,209.499mm,-8.001mm,209.499mm,-8.001mm,209.499mm,-9.001mm,2,T,90,Yes,120kΩ,120kΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/0805W8F1203T5E/18124.html
+R2B,0805W8F1002T5E,R0805,212.999mm,-8.001mm,212.999mm,-8.001mm,212.999mm,-9.001mm,2,T,90,Yes,10kΩ,10kΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/0805W8F1002T5E/18102.html
+D1,"PESD24VL1BA,115",SOD-323_L1.8-W1.3-LS2.5-BI,229.4mm,2.2mm,229.4mm,2.2mm,229.4mm,3.317mm,2,T,270,Yes,"PESD24VL1BA,115",,ESD,LCSC,https://item.szlcsc.com/datasheet/PESD24VL1BA%252C115/70438.html
+C2A,0603CG301J500NT,C0603,208.999mm,1.699mm,208.999mm,1.699mm,208.999mm,2.399mm,2,T,270,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+C2B,0603CG301J500NT,C0603,211.201mm,1.699mm,211.201mm,1.699mm,211.201mm,2.399mm,2,T,270,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+C2C,0603CG301J500NT,C0603,213.401mm,1.699mm,213.401mm,1.699mm,213.401mm,2.399mm,2,T,270,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+C2D,0603CG301J500NT,C0603,215.6mm,1.699mm,215.6mm,1.699mm,215.6mm,2.399mm,2,T,270,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+C2F,0603CG301J500NT,C0603,211.201mm,-1.699mm,211.201mm,-1.699mm,211.201mm,-2.399mm,2,T,90,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+C2G,0603CG301J500NT,C0603,213.401mm,-1.699mm,213.401mm,-1.699mm,213.401mm,-2.399mm,2,T,90,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+C2H,0603CG301J500NT,C0603,215.6mm,-1.699mm,215.6mm,-1.699mm,215.6mm,-2.399mm,2,T,90,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html
+CT1,TZB4R500AB10R00,CAP-ADJ-SMD_L4.5-W4.2-L,234.5mm,4.6mm,234.5mm,4.6mm,234.5mm,2.36mm,2,T,90,Yes,7pF~50pF,7pF~50pF,,LCSC,https://item.szlcsc.com/datasheet/TZB4R500AB10R00/136639.html
+R1,RCV251210M0FKEGAT,R2512,44mm,4.201mm,44mm,4.201mm,40.934mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R2,RCV251210M0FKEGAT,R2512,58.001mm,4.201mm,58.001mm,4.201mm,54.935mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R3,RCV251210M0FKEGAT,R2512,71.999mm,4.201mm,71.999mm,4.201mm,68.933mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R4,RCV251210M0FKEGAT,R2512,85.999mm,4.201mm,85.999mm,4.201mm,82.933mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R5,RCV251210M0FKEGAT,R2512,100mm,4.201mm,100mm,4.201mm,96.934mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R6,RCV251210M0FKEGAT,R2512,114mm,4.201mm,114mm,4.201mm,110.934mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R7,RCV251210M0FKEGAT,R2512,128.001mm,4.201mm,128.001mm,4.201mm,124.934mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R8,RCV251210M0FKEGAT,R2512,142.001mm,4.201mm,142.001mm,4.201mm,138.935mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R9,RCV251210M0FKEGAT,R2512,155.999mm,4.201mm,155.999mm,4.201mm,152.933mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R10,RCV251210M0FKEGAT,R2512,170mm,4.201mm,170mm,4.201mm,166.933mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R11,RCV251210M0FKEGAT,R2512,184mm,4.201mm,184mm,4.201mm,180.934mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+R12,RCV251210M0FKEGAT,R2512,198.001mm,4.201mm,198.001mm,4.201mm,194.934mm,4.201mm,2,T,0,Yes,10MΩ,10MΩ,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/RCV251210M0FKEGAT/4810068.html
+RTERM,0603WAF499JT5E_C23185,R0603,235.501mm,0mm,235.501mm,0mm,234.748mm,0mm,2,T,0,Yes,49.9Ω,49.9Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/0603WAF499JT5E/23912.html
+RTIP1,AS122WJ0101T4E,R2512,13.5mm,0mm,13.5mm,0mm,10.434mm,0mm,2,T,0,Yes,100Ω,100Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/AS122WJ0101T4E/2902785.html
+RTIP2,AS122WJ0101T4E,R2512,23.5mm,0mm,23.5mm,0mm,20.434mm,0mm,2,T,0,Yes,100Ω,100Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/AS122WJ0101T4E/2902785.html
+RTIP3,AS122WJ0101T4E,R2512,33.5mm,0mm,33.5mm,0mm,30.434mm,0mm,2,T,0,Yes,100Ω,100Ω,Thick Film Resistor,LCSC,https://item.szlcsc.com/datasheet/AS122WJ0101T4E/2902785.html
+C2E,0603CG301J500NT,C0603,208.999mm,-1.699mm,208.999mm,-1.699mm,208.999mm,-2.399mm,2,T,90,Yes,300pF,300pF,,LCSC,https://item.szlcsc.com/datasheet/0603CG301J500NT/53166.html

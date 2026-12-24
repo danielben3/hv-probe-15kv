@@ -1,0 +1,65 @@
+{
+  "electrostatic": {
+    "V_hv_kV": 15.0,
+    "V_hipot_kV": 22.5,
+    "max_E_air_kV_mm_at_15kV": 1.585,
+    "max_E_air_kV_mm_at_hipot": 2.378,
+    "max_E_potting_kV_mm_at_15kV": 0.679,
+    "max_E_potting_kV_mm_at_hipot": 1.018,
+    "air_breakdown_kV_mm": 3.0,
+    "silicone_breakdown_kV_mm": 18.0,
+    "extracted_Cg_per_stage_pF": [
+      0.3389,
+      0.2993,
+      0.2901,
+      0.2815,
+      0.2788,
+      0.2723,
+      0.2711,
+      0.2672,
+      0.2655,
+      0.257,
+      0.2327,
+      0.1786
+    ],
+    "extracted_Cg_mean_pF": 0.2694,
+    "extracted_Cring_pF": 0.704
+  },
+  "thermal": {
+    "P_dc_at_15kV_W": 1.875,
+    "P_per_resistor_W": 0.1562,
+    "Rth_total_K_per_W": 8.88,
+    "dT_steady_DC_15kV_C": 16.6,
+    "T_internal_at_25C_amb_C": 41.6,
+    "derating_table": {
+      "1kHz": {
+        "V_rms_V": 10606.6,
+        "V_pk_V": 15000.0
+      },
+      "10kHz": {
+        "V_rms_V": 10606.6,
+        "V_pk_V": 15000.0
+      },
+      "100kHz": {
+        "V_rms_V": 10606.6,
+        "V_pk_V": 15000.0
+      },
+      "1MHz": {
+        "V_rms_V": 2396.9,
+        "V_pk_V": 3389.8
+      },
+      "10MHz": {
+        "V_rms_V": 229.8,
+        "V_pk_V": 325.0
+      },
+      "50MHz": {
+        "V_rms_V": 53.5,
+        "V_pk_V": 75.7
+      },
+      "100MHz": {
+        "V_rms_V": 31.8,
+        "V_pk_V": 45.0
+      }
+    }
+  }
+}
