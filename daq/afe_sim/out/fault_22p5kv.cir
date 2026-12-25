@@ -1,0 +1,134 @@
+* Fault test uni_5000_pos22p5kv: +22.5 kV surge (10ns rise)
+V1 sp dg PULSE(0 22500.0 0.5u 10n 10n 4u 10u)
+* --- Behavioral OPA350 (38 MHz GBW, Aol=120dB, rail-to-rail) & Protection Models ---
+.model D_IDEAL_CLAMP D(Is=1e-12 N=0.02 Rs=5)
+.model BAT54S D(Is=2e-7 N=1.05 Rs=2.0 Cjo=5p Vj=0.35 M=0.35 Bv=30 Ibv=100u)
+.model TVS3V3 D(Is=1e-9 N=1.5 Rs=0.4 Cjo=25p Bv=3.40 Ibv=1m)
+
+.subckt OPA350_BEH inp inm vpos vneg out
+Rin inp inm 1e13
+Cin_p inp 0 5p
+Cin_m inm 0 5p
+Gin 0 n1 inp inm 1m
+R1 n1 0 1e9
+C1 n1 0 4.188p
+Voff_hi vpos vhi 0.015
+Voff_lo vlo vneg 0.015
+Dhi n1 vhi D_IDEAL_CLAMP
+Dlo vlo n1 D_IDEAL_CLAMP
+Eout n2 0 n1 0 1.0
+Rout n2 out 10
+.ends OPA350_BEH
+
+* --- hv-probe-15kv (1:1000, 120M || 2.75pF, 12 stages + 1.2m 50R coax) ---
+Rsrc sp dut 25.0
+Lgnd dg 0 1e-07
+Lhv dut tip 1e-07
+Rtip tip n0 300.0
+Cring n0 0 2e-12
+Ls0 n0 m0 1.2e-08
+Rs0 m0 n1 10000000.0
+Rd0 m0 x0 10.0
+Le0 x0 y0 1e-09
+Cs0 y0 n1 3.3e-11
+Cg0 n1 0 1.5e-13
+Ls1 n1 m1 1.2e-08
+Rs1 m1 n2 10000000.0
+Rd1 m1 x1 10.0
+Le1 x1 y1 1e-09
+Cs1 y1 n2 3.3e-11
+Cg1 n2 0 1.5e-13
+Ls2 n2 m2 1.2e-08
+Rs2 m2 n3 10000000.0
+Rd2 m2 x2 10.0
+Le2 x2 y2 1e-09
+Cs2 y2 n3 3.3e-11
+Cg2 n3 0 1.5e-13
+Ls3 n3 m3 1.2e-08
+Rs3 m3 n4 10000000.0
+Rd3 m3 x3 10.0
+Le3 x3 y3 1e-09
+Cs3 y3 n4 3.3e-11
+Cg3 n4 0 1.5e-13
+Ls4 n4 m4 1.2e-08
+Rs4 m4 n5 10000000.0
+Rd4 m4 x4 10.0
+Le4 x4 y4 1e-09
+Cs4 y4 n5 3.3e-11
+Cg4 n5 0 1.5e-13
+Ls5 n5 m5 1.2e-08
+Rs5 m5 n6 10000000.0
+Rd5 m5 x5 10.0
+Le5 x5 y5 1e-09
+Cs5 y5 n6 3.3e-11
+Cg5 n6 0 1.5e-13
+Ls6 n6 m6 1.2e-08
+Rs6 m6 n7 10000000.0
+Rd6 m6 x6 10.0
+Le6 x6 y6 1e-09
+Cs6 y6 n7 3.3e-11
+Cg6 n7 0 1.5e-13
+Ls7 n7 m7 1.2e-08
+Rs7 m7 n8 10000000.0
+Rd7 m7 x7 10.0
+Le7 x7 y7 1e-09
+Cs7 y7 n8 3.3e-11
+Cg7 n8 0 1.5e-13
+Ls8 n8 m8 1.2e-08
+Rs8 m8 n9 10000000.0
+Rd8 m8 x8 10.0
+Le8 x8 y8 1e-09
+Cs8 y8 n9 3.3e-11
+Cg8 n9 0 1.5e-13
+Ls9 n9 m9 1.2e-08
+Rs9 m9 n10 10000000.0
+Rd9 m9 x9 10.0
+Le9 x9 y9 1e-09
+Cs9 y9 n10 3.3e-11
+Cg9 n10 0 1.5e-13
+Ls10 n10 m10 1.2e-08
+Rs10 m10 n11 10000000.0
+Rd10 m10 x10 10.0
+Le10 x10 y10 1e-09
+Cs10 y10 n11 3.3e-11
+Cg10 n11 0 1.5e-13
+Ls11 n11 m11 1.2e-08
+Rs11 m11 lo 10000000.0
+Rd11 m11 x11 10.0
+Le11 x11 y11 1e-09
+Cs11 y11 lo 3.3e-11
+Rlo lo 0 136518.771331
+Rdlo lo z1 0.05
+Lelo z1 z2 1.2e-10
+Clo z2 0 2.335158e-09
+Rt lo co 50.0
+O1 co 0 so 0 cab
+.model cab ltra r=0.5 l=2.5e-07 g=0 c=1e-10 len=1.2
+* --- AFE Range 1:5000 Unipolar (0..15kV -> 0..3.000V) ---
+Vdd v3v3 0 DC 3.3
+Ra so div_out 800k
+Ca so div_out 18.75p
+Rb div_out 0 200k
+Cb div_out 0 66.8p
+* Input clamp before buffer (protects OPA350 during 22.5kV fast surge)
+D_in_hi div_out v3v3 BAT54S
+D_in_lo 0 div_out BAT54S
+Riso div_out buf_in 100
+* OPA350 unity-gain buffer (0..3.3V single supply)
+Xbuf buf_in buf_out v3v3 0 buf_out OPA350_BEH
+* 1.5 MHz RC Anti-Alias Filter (100 Ohm * 1.061 nF -> fc = 1.50 MHz)
+Raaf buf_out adc_in 100
+Caaf adc_in 0 1.06n
+* STM32G474 ADC protection clamp (BAT54S + 3.3V TVS) + ADC input load
+D_adc_hi adc_in v3v3 BAT54S
+D_adc_lo 0 adc_in BAT54S
+D_tvs 0 adc_in TVS3V3
+Radc adc_in 0 10Meg
+Cadc adc_in 0 5p
+.control
+set wr_singlescale
+set wr_vecnames
+tran 2n 4.0u 0 2n
+wrdata C:\Users\Daniel\AppData\Local\Temp\tmpayep2e19\uni_5000_pos22p5kv.txt v(so) v(div_out) v(adc_in)
+.endc
+.end

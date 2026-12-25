@@ -59,7 +59,8 @@ Builder hand-solders **2 THT parts** (and is solely responsible for verification
 | Directory | Contents |
 | :--- | :--- |
 | [`SAFETY.md`](SAFETY.md) | Mandatory HV safety notice, prohibitions, and builder responsibility terms |
-| [`docs/`](docs/) | Technical spec (`spec.md`) and design plan (`implementation_plan.md`) |
+| [`docs/`](docs/) | Technical spec (`spec.md`), wireless DAQ architecture (`daq_architecture.md`), and design plan (`implementation_plan.md`) |
+| [`daq/`](daq/) | Wireless galvanically-isolated DAQ (`afe_sim/` ngspice 1:5000/1:10000 + 22.5 kV clamp, `stm32_fw/` STM32G474 4 MSPS, `esp32_fw/` ESP32-S3 WiFi bridge, `pc_receiver/` UDP/TCP receiver & simulator) |
 | [`hw/easyeda/hv-probe-15kv/`](hw/easyeda/hv-probe-15kv/) | Native **EasyEDA Pro** project (`.eprj3`, schematic, PCB, panel) |
 | [`mfg/jlcpcb/`](mfg/jlcpcb/) | Prototype JLCPCB Gerber/BOM/CPL files |
 | [`mfg/`](mfg/) | Draft BOM, PCB file review (`manufacturing_review.md`), potting & test notes |

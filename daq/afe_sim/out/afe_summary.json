@@ -1,0 +1,109 @@
+{
+  "simulator": "C:\\Spice64\\bin\\ngspice_con.exe",
+  "probe_model": {
+    "R1_mohm": 120.0,
+    "C1_pf": 2.75,
+    "R2_phys_ohm": 136518.77,
+    "C2_calibrated_pf": 2335.16,
+    "coax_len_m": 1.2
+  },
+  "range_5000_unipolar": {
+    "range": "1:5000_UNIPOLAR",
+    "dc_0kv_v": 0.017391,
+    "dc_7p5kv_v": 1.499913,
+    "dc_15kv_v": 2.999789,
+    "dc_15kv_target_v": 3.0,
+    "dc_15kv_err_pct": -0.007,
+    "ac_f3db_mhz": 1.474,
+    "ac_flatness_100khz_db": -0.2222,
+    "step_final_v": 2.94613,
+    "step_rise_10_90_ns": 242.39,
+    "step_overshoot_pct": 0.057,
+    "pass_dc": true,
+    "pass_bw": true,
+    "pass_step": true
+  },
+  "range_10000_bipolar": {
+    "range": "1:10000_BIPOLAR",
+    "dc_neg15kv_v": 0.150097,
+    "dc_0kv_v": 1.64998,
+    "dc_pos15kv_v": 3.149731,
+    "targets_v": {
+      "neg15kv": 0.15,
+      "zero": 1.65,
+      "pos15kv": 3.15
+    },
+    "errors_mv": {
+      "neg15kv": 0.097,
+      "zero": -0.02,
+      "pos15kv": -0.269
+    },
+    "ac_f3db_mhz": 1.474,
+    "ac_flatness_100khz_db": -0.0858,
+    "step_init_v": 0.1501,
+    "step_final_v": 3.1281,
+    "step_rise_10_90_ns": 240.75,
+    "step_overshoot_pct": 0.022,
+    "pass_dc": true,
+    "pass_bw": true,
+    "pass_step": true
+  },
+  "fault_22p5kv": {
+    "all_cases_safe": true,
+    "cases": {
+      "uni_5000_pos22p5kv": {
+        "surge_kv": 22.5,
+        "bnc_peak_v": 22.894,
+        "div_min_v": 0.0174,
+        "div_max_v": 3.6839,
+        "adc_min_v": 0.0174,
+        "adc_max_v": 3.2887,
+        "stm32_abs_max_bounds_v": [
+          -0.3,
+          3.6
+        ],
+        "safe_within_stm32_limits": true
+      },
+      "uni_5000_neg22p5kv": {
+        "surge_kv": -22.5,
+        "bnc_peak_v": -22.88,
+        "div_min_v": -0.4217,
+        "div_max_v": 0.0174,
+        "adc_min_v": 0.0046,
+        "adc_max_v": 0.0174,
+        "stm32_abs_max_bounds_v": [
+          -0.3,
+          3.6
+        ],
+        "safe_within_stm32_limits": true
+      },
+      "bip_10000_pos22p5kv": {
+        "surge_kv": 22.5,
+        "bnc_peak_v": 22.952,
+        "div_min_v": -0.0,
+        "div_max_v": 2.2729,
+        "adc_min_v": 1.65,
+        "adc_max_v": 3.2829,
+        "stm32_abs_max_bounds_v": [
+          -0.3,
+          3.6
+        ],
+        "safe_within_stm32_limits": true
+      },
+      "bip_10000_neg22p5kv": {
+        "surge_kv": -22.5,
+        "bnc_peak_v": -22.951,
+        "div_min_v": -2.2729,
+        "div_max_v": 0.0,
+        "adc_min_v": 0.0043,
+        "adc_max_v": 1.65,
+        "stm32_abs_max_bounds_v": [
+          -0.3,
+          3.6
+        ],
+        "safe_within_stm32_limits": true
+      }
+    }
+  },
+  "overall_pass": true
+}
