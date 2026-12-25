@@ -1,12 +1,7 @@
-// Rev 3 Schematic for 15kV >=100MHz HV Probe (addressing all Gemini Neon review findings):
-//  1. R1-R12 upgraded to Vishay RCV251210M0FKEGAT (C4239651, 10M 1% 1W 3kV, low VCR)
-//  2. RTIP1-3 upgraded to UNI-ROYAL AS122WJ0101T4E (C2765606, 100R 2W 2512 Anti-Surge / Pulse-Withstanding)
-//  3. C2A-C2H: 8x parallel 300pF 0603 C0G 50V (C52152 = 2400pF) + 2x DNP bench-cal pads (C2_CAL1, C2_CAL2)
-//     for Ultra-Low-ESL (f_SRF > 250 MHz on 4-layer stackup) and full tolerance coverage
-//  4. CX1-CX8: 8x parallel 300pF 0603 C0G (DNP) + RX (120k THT DNP) for 2000:1 mode
-//  5. D1: Nexperia PESD24VL1BA,115 (C69324, 24V bidirectional low-cap ~11pF TVS) across LO-GND
-//  6. CT1: explicitly wires pin 1 (rotor/screw) to GND and pin 2 (stator) to LO
-//  7. 100% SMD JLCPCB PCBA (RV1, J1, RX, C2_CAL1-2, CX1-8 marked bom=false)
+// Rev 4 Compact (188 x 16 mm straight rectangle) Schematic for 15kV >=100MHz HV Probe:
+//  - RV1 upgraded to Bourns 3224W-1-203E (C55071, 20k 11-turn SMD, assembled in PCBA!)
+//  - RX upgraded to 0805 SMD 120k (C17436, DNP for 2000:1)
+//  - C2H & CT1 marked bom=false (DNP in PCBA: 7x300pF active bank + CT1 hand-soldered post-wash)
 
 await eda.dmt_EditorControl.openDocument('63d958f937d29c26');
 await new Promise(r => eda.sys_Timer.setTimeoutTimer('open_sch_r3', 600, r));
@@ -29,13 +24,12 @@ const LCSC_IDS = [
   'C2359543', // C1-C12: YAGEO CC1812JKNPOEBN330 33pF 5% 3kV C0G 1812
   'C17903',   // RD1-RD12: UNI-ROYAL 10R 1% 1206 (Basic)
   'C2765606', // RTIP1-3: UNI-ROYAL AS122WJ0101T4E 100R 2W 2512 Anti-Surge
-  'C17436',   // R2A: 120k 1% 0805
+  'C17436',   // R2A & RX (DNP): 120k 1% 0805 (Basic/Pref)
   'C17414',   // R2B: 10k 1% 0805 (Basic)
-  'C34845',   // RV1: 20k 3296W THT (hand-solder, bom=false)
-  'C52152',   // C2A-H, C2_CAL1-2, CX1-8: 300pF 50V C0G 0603
-  'C125363',  // CT1: Murata TZB4R500AB10R00 7-50pF 50V trimmer (pin 1 rotor -> GND)
+  'C55071',   // RV1: Bourns 3224W-1-203E 20k 11-turn SMD trimmer (assembled in PCBA!)
+  'C52152',   // C2A-G (active), C2H/C2_CAL1-2/CX1-8 (DNP): 300pF 50V C0G 0603
+  'C125363',  // CT1: Murata TZB4R500AB10R00 7-50pF 50V trimmer (DNP at PCBA, hand-solder post-wash)
   'C69324',   // D1: Nexperia PESD24VL1BA,115 24V bidirectional low-cap TVS (SOD-323)
-  'C714627',  // RX: 120k THT (DNP 2000:1)
   'C23185',   // RTERM: 49.9R 1% 0603 (Basic)
   'C41416668' // J1: BNC 50R RA THT (hand-solder, bom=false)
 ];
@@ -131,10 +125,10 @@ for (let i = 0; i < 11; i++) {
 // --- 3. Compensation Box (yLO = 240, yGND = 20) ---
 const yLO = 240, yGND = 20;
 
-// R2A (120k) + R2B (10k) + RV1 (20k THT, bom=false)
+// R2A (120k) + R2B (10k) + RV1 (20k Bourns 3224W SMD, bom=true!)
 const r2a = await place('C17436', 240, 200, 'R2A', 90, true);
 const r2b = await place('C17414', 240, 120, 'R2B', 90, true);
-const rv1 = await place('C34845', 240,  40, 'RV1', 0,  false);
+const rv1 = await place('C55071', 240,  40, 'RV1', 0,  true);
 
 await seg([r2a.T.x, r2a.T.y, r2a.T.x, yLO], 'LO');
 await seg([r2a.B.x, r2a.B.y, r2b.T.x, r2b.T.y], 'R2_A');
@@ -160,18 +154,19 @@ async function shunt(lcsc, x, desig, bom = true) {
 // D1: 24V Bidirectional Low-Cap TVS across LO-GND
 await shunt('C69324', 320, 'D1', true);
 
-// 8x active 300pF 0603 C0G bank (C2A..C2H = 2400pF)
+// 7x active 300pF 0603 C0G bank (C2A..C2G = 2100pF) + C2H DNP (Rev 4 / Rev 3.1)
 let sx = 390;
-for (const lbl of ['C2A','C2B','C2C','C2D','C2E','C2F','C2G','C2H']) {
+for (const lbl of ['C2A','C2B','C2C','C2D','C2E','C2F','C2G']) {
   await shunt('C52152', sx, lbl, true);
   sx += 65;
 }
+await shunt('C52152', sx, 'C2H', false); sx += 65;
 // 2x DNP bench-calibration pads (0603)
 await shunt('C52152', sx,      'C2_CAL1', false); sx += 65;
 await shunt('C52152', sx,      'C2_CAL2', false); sx += 75;
 
-// CT1 (Murata TZB4R500AB10R00): pin 1 (+) is Stator -> LO, pin 2 (-) is Rotor -> GND!
-const ct1 = await place('C125363', sx, 130, 'CT1', 90, true);
+// CT1 (Murata TZB4R500AB10R00): DNP at PCBA (hand-solder post-wash); pin 1 (+) Stator -> LO, pin 2 (-) Rotor -> GND
+const ct1 = await place('C125363', sx, 130, 'CT1', 90, false);
 const ct1p1 = ct1.pins['1']; // stator (+)
 const ct1p2 = ct1.pins['2']; // rotor (-)
 if (ct1p1.y < ct1p2.y) {
@@ -187,8 +182,8 @@ loXs.push(ct1Map['1'].x);
 gndXs.push(ct1Map['2'].x);
 sx += 85;
 
-// Optional 2000:1 Attenuation (RX + CX1..CX8 DNP)
-await shunt('C714627', sx, 'RX', false); sx += 75;
+// Optional 2000:1 Attenuation (RX 0805 + CX1..CX8 DNP)
+await shunt('C17436', sx, 'RX', false); sx += 75;
 for (let k = 1; k <= 8; k++) {
   await shunt('C52152', sx, `CX${k}`, false);
   sx += 65;

@@ -14,21 +14,21 @@ Exports STEP + STL + 2x2 orthographic/isometric + cross-section renders.
 """
 from build123d import *
 
-# --- Key parametric dimensions (mm) ---
-HV_PCB_L = 205.0
+# --- Key parametric dimensions (mm) — Rev 4 Compact (188 x 16 mm straight rectangle) ---
+HV_PCB_L = 150.0
 HV_PCB_W = 16.0
 PCB_T = 1.6
 
 TUBE_OD = 24.0
 TUBE_ID = 20.0
-TUBE_L = 215.0
+TUBE_L = 160.0
 
 RING_MAJOR_R = 10.0
 RING_MINOR_R = 4.0
 
-BOX_L = 56.0
-BOX_W = 34.0
-BOX_H = 24.0
+BOX_L = 46.0
+BOX_W = 24.0
+BOX_H = 22.0
 WALL = 2.0
 
 # Z coordinate mapping (matches PCB x = 0..253 mm shifted by +10 mm for corona ring tip):
@@ -64,32 +64,31 @@ corona_ring = p_ring.part
 corona_ring.label = "corona_ring_tip"
 corona_ring.color = Color(0.78, 0.80, 0.84)
 
-# 4. Aluminum Compensation Box (z = 215 to z = 271, L = 56 mm)
+# 4. Aluminum Compensation Box (z = 160 to z = 206, L = 46 mm)
 with BuildPart() as p_box:
-    with Locations((0, 0, 215.0 + BOX_L / 2)):
+    with Locations((0, 0, 160.0 + BOX_L / 2)):
         Box(BOX_W, BOX_H, BOX_L)
-        # Hollow interior
         Box(BOX_W - 2 * WALL, BOX_H - 2 * WALL, BOX_L - 2 * WALL, mode=Mode.SUBTRACT)
-    # Front collar entry for PEEK tube (z = 215)
-    with Locations((0, 0, 215.0)):
+    # Front collar entry for PEEK tube (z = 160)
+    with Locations((0, 0, 160.0)):
         Cylinder(radius=TUBE_OD / 2 + 0.1, height=WALL * 3, mode=Mode.SUBTRACT)
-    # Rear BNC bulkhead cutout (D-hole dia 12.8 mm at z = 271)
-    with Locations((0, 0, 215.0 + BOX_L)):
+    # Rear BNC bulkhead cutout (D-hole dia 12.8 mm at z = 206)
+    with Locations((0, 0, 160.0 + BOX_L)):
         Cylinder(radius=6.4, height=WALL * 3, mode=Mode.SUBTRACT)
-    # Calibration access holes on +Y lid for RV1 (x~221 -> z=231) & CT1 (x~234.5 -> z=244.5)
-    with Locations((-8.5, BOX_H / 2, 231.0), (4.6, BOX_H / 2, 244.5)):
+    # Calibration access holes on +Y lid for RV1 (x~165.5 -> z=175.5) & CT1 (x~170.8 -> z=180.8)
+    with Locations((-5.1, BOX_H / 2, 175.5), (4.1, BOX_H / 2, 180.8)):
         Cylinder(radius=2.5, height=WALL * 3, rotation=(90, 0, 0), mode=Mode.SUBTRACT)
     # Short ground-lead M3 lug hole on front face (+X offset, aluminum wall)
-    with Locations((13.0, 0, 215.0)):
+    with Locations((9.0, 0, 160.0)):
         Cylinder(radius=1.6, height=WALL * 3, mode=Mode.SUBTRACT)
 comp_box = p_box.part
 comp_box.label = "aluminum_comp_box"
 comp_box.color = Color(0.60, 0.63, 0.68, 0.75)
 
-# 5. Compensation Box PCB (inside box, z = 215 to z = 263, 48 mm x 26 mm)
+# 5. Compensation Box PCB (inside box, z = 160 to z = 198, 38 mm x 16 mm)
 with BuildPart() as p_comp_pcb:
-    with Locations((0, 0, 215.0 + 24.0)):
-        Box(26.0, PCB_T, 48.0)
+    with Locations((0, 0, 160.0 + 19.0)):
+        Box(16.0, PCB_T, 38.0)
 comp_pcb = p_comp_pcb.part
 comp_pcb.label = "comp_box_pcb"
 comp_pcb.color = Color(0.1, 0.55, 0.2)

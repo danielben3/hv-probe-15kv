@@ -9,12 +9,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(r"C:\Repos\hv-probe-15kv")
-SRC_JSON = Path(r"C:\Users\Daniel\.gemini\antigravity\brain\d5487e80-ece8-4509-81f2-12d68c1ed8e7\.system_generated\steps\519\output.txt")
+SRC_JSON = Path(r"C:\Users\Daniel\.gemini\antigravity\brain\da4e6dbf-f8b0-438d-b9a2-32f5a2de5abf\.system_generated\steps\596\output.txt")
 OUT_DIR = ROOT / "mfg" / "jlcpcb"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DNP_DESIGS = {
-    "RX", "RV1", "J1", "C2_CAL1", "C2_CAL2",
+    "RX", "C2H", "CT1", "J1", "C2_CAL1", "C2_CAL2",
     "CX1", "CX2", "CX3", "CX4", "CX5", "CX6", "CX7", "CX8",
 }
 

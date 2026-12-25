@@ -4,6 +4,7 @@ __pycache__/
 *.obj
 *.o
 *.pdb
+.agents/
 .DS_Store
 Thumbs.db
 *.log

@@ -125,10 +125,10 @@ slk_xs = [x for x1, y1, x2, y2, _ in slk_l for x in (x1, x2)]
 print(f"Top Silkscreen X range: {min(slk_xs):.2f} .. {max(slk_xs):.2f} mm")
 print(f"Top Silkscreen Y range: {min(slk_ys):.2f} .. {max(slk_ys):.2f} mm (board Y is -13..+13 mm)")
 
-# Check HV zone (x < 204 mm) Bottom copper: should ONLY have HV_IN pad at x=5!
-bot_hv_lines = [l for l in bot_l if min(l[0], l[2]) < 204.0]
-bot_hv_flashes = [f for f in bot_f if f[0] < 204.0]
-print(f"HV zone (x<204) Bottom tracks: {len(bot_hv_lines)} (expected 0), Bottom flashes: {len(bot_hv_flashes)} (expected 1 = HV_IN)")
+# Check HV zone (x < 150 mm) Bottom copper: should ONLY have HV_IN pad at x=4.5!
+bot_hv_lines = [l for l in bot_l if min(l[0], l[2]) < 150.0]
+bot_hv_flashes = [f for f in bot_f if f[0] < 150.0]
+print(f"HV zone (x<150) Bottom tracks: {len(bot_hv_lines)} (expected 0), Bottom flashes: {len(bot_hv_flashes)} (expected 1 = HV_IN)")
 
 # Check Top copper connectivity & min clearance in HV zone using shapely if installed
 try:
@@ -196,9 +196,9 @@ def plot_window(x0, x1, fname, title):
     plt.close(fig)
 
 
-plot_window(0,   62,  "win0.png", "x=0..62")
-plot_window(55,  115, "win1.png", "x=55..115")
-plot_window(98,  160, "win2.png", "x=98..160")
-plot_window(150, 212, "win3.png", "x=150..212")
-plot_window(200, 256, "win4.png", "x=200..256")
+plot_window(0,   55,  "win0.png", "Rev4 x=0..55")
+plot_window(50,  105, "win1.png", "Rev4 x=50..105")
+plot_window(98,  152, "win2.png", "Rev4 x=98..152")
+plot_window(145, 192, "win3.png", "Rev4 x=145..192 (Comp Box)")
+plot_window(145, 195, "win4.png", "Rev4 Comp Box Zoom")
 print("Rendered updated verification plots to", IMG_DIR)

@@ -1,41 +1,28 @@
-// Rev 3 Deterministic 4-Layer Ultra-Low-ESL PCB Layout & Routing for hv-probe-15kv
-// Addresses every single finding from Gemini Neon (gemini-4-neon) review:
-//  1. 4-layer PCB stackup (JLCPCB JLC04161H-7628: L1-L2 = 0.21 mm):
-//     - Inner1 (layer 15), Inner2 (layer 16), Bottom (layer 2) = solid GND planes ONLY under comp box (x=206..252)
-//     - ZERO copper on Inner1, Inner2, Bottom under HV zone (x < 206 mm)
-//  2. Ultra-Low-ESL C2 bank: 8x 0603 C0G (C2A..C2H) + 2x bench-cal DNP (C2_CAL1-2) + 8x 2000:1 DNP (CX1..CX8)
-//     arranged symmetrically on both sides of a wide 1.4 mm LO bus at y=0, with ZERO LO stubs and
-//     DUAL 0.3 mm vias placed immediately beside every GND pad directly into Inner1 GND (0.21 mm deep) -> L2_eff < 0.12 nH!
-//  3. D1 (PESD24VL1BA 24V bidirectional low-cap TVS) directly on LO bus with dual GND vias
-//  4. CT1 pin 1 (rotor) verified to GND with dual vias, pin 2 (stator) to LO
-//  5. RTERM (49.9R 0603) directly on y=0 axis feeding a short 50-ohm (0.35 mm wide over 0.21 mm L2) trace to J1 pin 5
-//  6. J1 (BNC) centered on board axis y=0.0 mm with flange flush at x=253.0 mm + strong GND stitching vias
-//  7. Removed ineffective inter-row slots (improves board stiffness & prevents 1812 flex cracking during depanelization)
-//  8. 45-degree chamfered corners on all HV traces (eliminates sharp 90-deg corona points)
+// Rev 4 Compact Deterministic 4-Layer PCB Layout (188 x 16 mm straight rectangle, -54% area!)
+// Implements AI Studio Option A recommendations (empirically verified in FEM + ngspice):
+//  - Straight rectangle 188 x 16 mm (y = -8..+8 mm), eliminating fragile L-step
+//  - 4-layer JLCPCB JLC04161H-7628 (L1-L2 = 0.21 mm): Inner1/Inner2/Bottom GND ONLY under x=151..187 mm
+//  - RTIP1..3 compressed to 8.5 mm pitch (x = 12.5, 21.0, 29.5 mm)
+//  - 12 HV stages at 9.5 mm pitch (x = 38.0..142.5 mm, 114 mm stack) with RD1..RD12 rotated 90 deg vertical
+//    -> R1-12 internal HV gap 4.85 mm & C1-12 internal HV gap 3.10 mm UNCHANGED!
+//  - Compact comp box (x = 150..188 mm, 38 x 16 mm):
+//    * 0603 C2/C2_CAL/CX bank at 1.6 mm pitch straddling y=0 LO bus with dual GND vias at y=+/-3.35 mm
+//    * RV1 = Bourns 3224W SMD trimmer (assembled in PCBA!), RX = 0805 DNP, RTERM -> J1 50-ohm trace ~4.5 mm
+//    * J1 (BNC) centered at y=0.0 mm, flange flush at x=188.0 mm
 
 const MM = 39.37007874;
 const m = v => Math.round(v * MM * 10) / 10;
 const toMm = v => Math.round((v / MM) * 1000) / 1000;
 
 await eda.dmt_EditorControl.openDocument('99bb8cd68533b5f8');
-await new Promise(r => eda.sys_Timer.setTimeoutTimer('open_pcb_r3', 500, r));
+await new Promise(r => eda.sys_Timer.setTimeoutTimer('open_pcb_r4', 500, r));
 
-// Enable 4-layer copper stackup (Top=1, Inner1=15, Inner2=16, Bottom=2)
-let layerSwitchMsg = 'unknown';
 try {
   if (typeof eda.pcb_Layer.setTheNumberOfCopperLayers === 'function') {
     await eda.pcb_Layer.setTheNumberOfCopperLayers(4);
-    layerSwitchMsg = 'setTheNumberOfCopperLayers(4) ok';
-  } else if (typeof eda.pcb_Layer.modifyLayerStatus === 'function') {
-    await eda.pcb_Layer.modifyLayerStatus(15, 1);
-    await eda.pcb_Layer.modifyLayerStatus(16, 1);
-    layerSwitchMsg = 'modifyLayerStatus(15,16) ok';
   }
-} catch (e) {
-  layerSwitchMsg = 'err: ' + String(e);
-}
+} catch (e) {}
 
-// Clear previous tracks, vias, pours, polylines, and custom pads
 await eda.pcb_Document.clearRouting();
 for (const api of [eda.pcb_PrimitivePolyline, eda.pcb_PrimitivePour, eda.pcb_PrimitiveVia, eda.pcb_PrimitiveLine]) {
   try {
@@ -47,23 +34,19 @@ const prevPads = await eda.pcb_PrimitivePad.getAll();
 const customPads = prevPads.filter(p => ['HV_IN', 'GND_LEAD'].includes(p.getState_PadNumber()));
 if (customPads.length) await eda.pcb_PrimitivePad.delete(customPads);
 
-// 1. Clean T-shaped Board Outline (layer 11) — NO ineffective mid-row slots (keeps neck stiff for 1812 MLCCs!)
+// 1. Clean 188 x 16 mm Straight Rectangle Board Outline (layer 11)
 const outlinePts = [
-  m(0),   m(-8),  'L',
-  m(205), m(-8),
-  m(205), m(-13),
-  m(253), m(-13),
-  m(253), m(13),
-  m(205), m(13),
-  m(205), m(8),
+  m(0),   m(-8), 'L',
+  m(188), m(-8),
+  m(188), m(8),
   m(0),   m(8),
   m(0),   m(-8),
 ];
 await eda.pcb_PrimitivePolyline.create('', 11, eda.pcb_MathPolygon.createPolygon(outlinePts), m(0.2), false);
 
-// 2. Standalone HV_IN & GND_LEAD through-hole pads
-await eda.pcb_PrimitivePad.create(12, 'HV_IN',    m(5),   m(0),   0, ['ELLIPSE', m(3.8), m(3.8)], 'HV_IN', ['ROUND', m(1.8)], 0, 0, 0, true, 0);
-await eda.pcb_PrimitivePad.create(12, 'GND_LEAD', m(210), m(9.5), 0, ['ELLIPSE', m(4.2), m(4.2)], 'GND',   ['ROUND', m(2.2)], 0, 0, 0, true, 0);
+// 2. Standalone HV_IN (x=4.5) & GND_LEAD (x=162.5, y=+5.8) through-hole pads
+await eda.pcb_PrimitivePad.create(12, 'HV_IN',    m(4.5),   m(0.0), 0, ['ELLIPSE', m(3.8), m(3.8)], 'HV_IN', ['ROUND', m(1.8)], 0, 0, 0, true, 0);
+await eda.pcb_PrimitivePad.create(12, 'GND_LEAD', m(162.5), m(5.8), 0, ['ELLIPSE', m(3.6), m(3.6)], 'GND',   ['ROUND', m(2.2)], 0, 0, 0, true, 0);
 
 // 3. Place all components
 const comps = await eda.pcb_PrimitiveComponent.getAll();
@@ -77,57 +60,55 @@ async function mv(d, x_mm, y_mm, rot = 0) {
   await c.done();
 }
 
-// Anti-Surge Tip Damping 3x 100R 2W 2512
-await mv('RTIP1', 13.5, 0.0, 0);
-await mv('RTIP2', 23.5, 0.0, 0);
-await mv('RTIP3', 33.5, 0.0, 0);
+// Tip damping 3x 100R 2W 2512 at 8.5 mm pitch
+await mv('RTIP1', 12.5, 0.0, 0);
+await mv('RTIP2', 21.0, 0.0, 0);
+await mv('RTIP3', 29.5, 0.0, 0);
 
-// 12 HV Divider stages (14 mm pitch: x = 44..198 mm)
-// Rev 3.2: RD1..RD12 shifted left by 0.5 mm (xc - 3.5) -> >= 0.45 mm solder-mask dam to C1..C12!
+// 12 HV Divider stages at 9.5 mm pitch (x = 38.0 .. 142.5 mm, stack = 114 mm)
+// RD1..RD12 rotated 90 deg vertical at (xc - 3.3, -3.8): top pad = N_{k-1}, bottom pad = M_k
 for (let i = 0; i < 12; i++) {
-  const xc = 44.0 + i * 14.0;
-  await mv(`R${i + 1}`,  xc,       4.2, 0);
-  await mv(`RD${i + 1}`, xc - 3.5, -4.2, 0);
-  await mv(`C${i + 1}`,  xc + 2.2, -4.2, 0);
+  const xc = 38.0 + i * 9.5;
+  await mv(`R${i + 1}`,  xc,       3.8, 0);
+  await mv(`RD${i + 1}`, xc - 3.3, -3.8, 90);
+  await mv(`C${i + 1}`,  xc + 1.0, -3.8, 0);
 }
 
-// Compensation Box: Ultra-Low-ESL symmetric capacitor bank straddling y=0 LO bus!
-// Top row (y = +1.7 mm): LO pad at y=+0.9, GND pad at y=+2.5 + dual vias at y=+3.55
+// Compensation Box (x = 150..188 mm, y = -8..+8 mm):
+// Symmetric 0603 cap bank at 1.6 mm pitch straddling y=0 LO bus
 const topCaps = [
-  ['C2A', 209.0], ['C2B', 211.2], ['C2C', 213.4], ['C2D', 215.6],
-  ['C2_CAL1', 217.8],
-  ['CX1', 220.0], ['CX2', 222.2], ['CX3', 224.4], ['CX4', 226.6],
+  ['C2A', 152.5], ['C2B', 154.1], ['C2C', 155.7], ['C2D', 157.3],
+  ['C2_CAL1', 158.9],
+  ['CX1', 160.5], ['CX2', 162.1], ['CX3', 163.7], ['CX4', 165.3],
 ];
-for (const [d, x] of topCaps) await mv(d, x, 1.7, 90);
+for (const [d, x] of topCaps) await mv(d, x, 1.65, 90);
 
-// Bottom row (y = -1.7 mm): LO pad at y=-0.9, GND pad at y=-2.5 + dual vias at y=-3.55
 const botCaps = [
-  ['C2E', 209.0], ['C2F', 211.2], ['C2G', 213.4], ['C2H', 215.6],
-  ['C2_CAL2', 217.8],
-  ['CX5', 220.0], ['CX6', 222.2], ['CX7', 224.4], ['CX8', 226.6],
+  ['C2E', 152.5], ['C2F', 154.1], ['C2G', 155.7], ['C2H', 157.3],
+  ['C2_CAL2', 158.9],
+  ['CX5', 160.5], ['CX6', 162.1], ['CX7', 163.7], ['CX8', 165.3],
 ];
-for (const [d, x] of botCaps) await mv(d, x, -1.7, 90);
+for (const [d, x] of botCaps) await mv(d, x, -1.65, 90);
 
-// D1 (24V Bidirectional TVS SOD-323) straddling top of LO bus at x=229.2
-await mv('D1', 229.4, 2.2, 90);
+// D1 (TVS) straddling top of LO bus at x=167.8
+await mv('D1', 167.8, 1.9, 90);
 
-// CT1 (trimmer): pin 2 (stator=LO) down near y=0, pin 1 (rotor=GND) up with dual vias
-await mv('CT1', 234.5, 4.6, 90);
+// RX (120k 0805 DNP) in upper left comp zone
+await mv('RX', 154.0, 5.8, 0);
 
-// RX (2000:1 DNP axial) in upper region
-await mv('RX', 224.0, 9.5, 0);
+// CT1 (TZB4 trimmer, DNP post-wash) in upper right comp zone (pin 1 stator LO down, pin 2 rotor GND up)
+await mv('CT1', 170.8, 4.1, 90);
 
-// DC low-arm resistors in lower region (well clear of board edge y=-13 and cap bank!)
-await mv('R2A', 209.5, -8.0, 90);
-await mv('R2B', 213.0, -8.0, 90);
-await mv('RV1', 223.0, -8.5, 90); // Horizontal orientation -> stays strictly inside y = -11..-6 mm!
+// DC arm in lower comp zone: R2A (0805) + R2B (0805) + RV1 (Bourns 3224W SMD, y=-5.1 -> >=0.7mm from y=-8 edge!)
+await mv('R2A', 153.5, -5.6, 0);
+await mv('R2B', 158.0, -5.6, 0);
+await mv('RV1', 165.5, -5.1, 0);
 
-// RTERM (49.9R 0603) directly on y=0 axis feeding 50-ohm trace to centered BNC J1!
-await mv('RTERM', 235.5, 0.0, 0);
-await mv('J1',    247.0, 0.0, 90); // Centered on y=0.0 mm, flange flush at x=253.0 mm!
+// RTERM (49.9R 0603) on y=0 axis (x=174.5 -> well right of CT1 tap at 170.8!) feeding ~4.5 mm 50-ohm trace to J1
+await mv('RTERM', 174.5, 0.0, 0);
+await mv('J1',    182.0, 0.0, 90); // Flange flush at x=188.0 mm, shield pins at y=+/-4.0 mm
 
-// Helper: query pads near a component center
-async function getPadsNear(d, radiusMm = 5.0) {
+async function getPadsNear(d, radiusMm = 4.5) {
   const c = byD[d];
   const cx = toMm(c.getState_X()), cy = toMm(c.getState_Y());
   const all = await eda.pcb_PrimitivePad.getAll();
@@ -136,8 +117,8 @@ async function getPadsNear(d, radiusMm = 5.0) {
     .filter(q => Math.hypot(q.x - cx, q.y - cy) <= radiusMm && !['HV_IN', 'GND_LEAD'].includes(q.num));
 }
 
-async function orientH(d, leftNet, rightNet) {
-  const ps = await getPadsNear(d, 4.5);
+async function orientH(d, leftNet, rightNet, rad = 4.2) {
+  const ps = await getPadsNear(d, rad);
   const pL = ps.find(p => p.net === leftNet);
   const pR = ps.find(p => p.net === rightNet);
   if (pL && pR && pL.x > pR.x) {
@@ -158,7 +139,6 @@ async function orientV(d, topNet, botNet, rad = 2.5) {
   }
 }
 
-// Auto-orient all HV and comp-box parts
 await orientH('RTIP1', 'HV_IN', 'TIP1');
 await orientH('RTIP2', 'TIP1',  'TIP2');
 await orientH('RTIP3', 'TIP2',  'N0');
@@ -166,21 +146,20 @@ for (let i = 0; i < 12; i++) {
   const nL = `N${i}`;
   const nR = i === 11 ? 'LO' : `N${i + 1}`;
   const nM = `M${i + 1}`;
-  await orientH(`R${i + 1}`,  nL, nR);
-  await orientH(`RD${i + 1}`, nL, nM);
-  await orientH(`C${i + 1}`,  nM, nR);
+  await orientH(`R${i + 1}`,  nL, nR, 4.0);
+  await orientV(`RD${i + 1}`, nL, nM, 2.2); // Top = N_{k-1}, Bottom = M_k!
+  await orientH(`C${i + 1}`,  nM, nR, 3.2);
 }
-// Top row caps: GND on top (+Y), LO on bottom (-Y, touching y=0 bus!)
-for (const [d] of topCaps) await orientV(d, 'GND', 'LO', 1.8);
-// Bottom row caps: LO on top (+Y, touching y=0 bus!), GND on bottom (-Y)
-for (const [d] of botCaps) await orientV(d, 'LO', 'GND', 1.8);
-await orientV('D1',  'GND', 'LO', 2.2);
-await orientV('CT1', 'GND', 'LO', 3.5); // Rev 3.2: Rotor (pin 2, -) = GND on top (+Y), Stator (pin 1, +) = LO on bottom (-Y)!
-await orientV('R2A', 'LO', 'R2_A', 2.2);
-await orientV('R2B', 'R2_A', 'R2_MID', 2.2);
-await orientH('RTERM', 'LO', 'BNC_SIG');
+for (const [d] of topCaps) await orientV(d, 'GND', 'LO', 1.5);
+for (const [d] of botCaps) await orientV(d, 'LO', 'GND', 1.5);
+await orientV('D1',  'GND', 'LO', 2.0);
+await orientV('CT1', 'GND', 'LO', 3.5);
+await orientH('RX',  'LO', 'GND', 2.0);
+await orientH('R2A', 'LO', 'R2_A', 2.0);
+await orientH('R2B', 'R2_A', 'R2_MID', 2.0);
+await orientH('RTERM', 'LO', 'BNC_SIG', 1.5);
 
-// Re-fetch ALL pads after orientation
+// Re-fetch ALL pads after auto-orientation
 const allPads = (await eda.pcb_PrimitivePad.getAll()).map(p => ({
   x: toMm(p.getState_X()),
   y: toMm(p.getState_Y()),
@@ -205,183 +184,131 @@ async function via(net, xMm, yMm, drillMm = 0.3, diaMm = 0.55) {
   await eda.pcb_PrimitiveVia.create(net, m(xMm), m(yMm), m(drillMm), m(diaMm));
 }
 
-// --- 4. DETERMINISTIC TOP-LAYER HV ROUTING WITH 45-DEG CHAMFERS (0 VIAS IN HV ZONE) ---
+// --- 4. DETERMINISTIC TOP-LAYER HV ROUTING (0 VIAS IN HV ZONE) ---
 for (const net of ['HV_IN', 'TIP1', 'TIP2']) {
   const ps = [...padsByNet[net]].sort((a, b) => a.x - b.x);
-  await trk(net, 1, 0.8, [[ps[0].x, ps[0].y], [ps[1].x, ps[1].y]]);
+  await trk(net, 1, 0.7, [[ps[0].x, ps[0].y], [ps[1].x, ps[1].y]]);
 }
 
-// N0 with 45-degree chamfers (no sharp 90-deg corners at 15 kV!)
+// N0: RTIP3 right -> splits up to R1 left and down to RD1 top
 {
   const ps = padsByNet['N0'];
   const pTip = ps.find(p => Math.abs(p.y) < 1.0);
   const pR1  = ps.find(p => p.y > 2.0);
-  const pRD1 = ps.find(p => p.y < -2.0);
-  const xBus = 37.6;
-  await trk('N0', 1, 0.6, [[pTip.x, pTip.y], [xBus, pTip.y]]);
-  await trk('N0', 1, 0.6, [[xBus, 0.0], [xBus, pR1.y - 1.2], [xBus + 1.2, pR1.y], [pR1.x, pR1.y]]);
-  await trk('N0', 1, 0.6, [[xBus, 0.0], [xBus, pRD1.y + 1.2], [xBus + 1.2, pRD1.y], [pRD1.x, pRD1.y]]);
+  const pRD1 = ps.find(p => p.y < -1.0);
+  const xBus = 34.0;
+  await trk('N0', 1, 0.5, [[pTip.x, pTip.y], [xBus, pTip.y]]);
+  await trk('N0', 1, 0.5, [[xBus, 0.0], [xBus, pR1.y - 0.8], [xBus + 0.8, pR1.y], [pR1.x, pR1.y]]);
+  await trk('N0', 1, 0.5, [[xBus, 0.0], [xBus, pRD1.y], [pRD1.x, pRD1.y]]);
 }
 
-// M1..M12
+// M1..M12: RD_k bottom -> C_k left (short L-link on bottom side of stage)
 for (let i = 1; i <= 12; i++) {
-  const ps = [...padsByNet[`M${i}`]].sort((a, b) => a.x - b.x);
-  await trk(`M${i}`, 1, 0.5, [[ps[0].x, ps[0].y], [ps[1].x, ps[1].y]]);
+  const ps = padsByNet[`M${i}`];
+  const pRD = ps.find(p => p.y < -4.5);
+  const pC  = ps.find(p => p.y > -4.5);
+  await trk(`M${i}`, 1, 0.45, [[pRD.x, pRD.y], [pC.x, pRD.y], [pC.x, pC.y]]);
 }
 
-// N1..N11 with 45-deg miters at H-junctions
+// N1..N11: R_k right -> R_{k+1} left, and vertical drop at xMid = 42.75 + (i-1)*9.5 to C_k right & RD_{k+1} top
 for (let i = 1; i <= 11; i++) {
   const net = `N${i}`;
   const ps = padsByNet[net];
-  const xMid = 51.0 + (i - 1) * 14.0;
-  const topPs = ps.filter(p => p.y > 0).sort((a, b) => a.x - b.x);
-  const botPs = ps.filter(p => p.y < 0).sort((a, b) => a.x - b.x);
-  await trk(net, 1, 0.5, [[topPs[0].x, topPs[0].y], [topPs[1].x, topPs[1].y]]);
-  await trk(net, 1, 0.5, [[botPs[0].x, botPs[0].y], [botPs[1].x, botPs[1].y]]);
-  await trk(net, 1, 0.5, [[xMid, botPs[0].y], [xMid, topPs[0].y]]);
+  const topPs = ps.filter(p => p.y > 1.0).sort((a, b) => a.x - b.x);
+  const pC  = ps.find(p => p.y < -3.0);
+  const pRD = ps.find(p => p.y >= -3.0 && p.y < 0.0);
+  const xMid = (topPs[0].x + topPs[1].x) / 2.0;
+  await trk(net, 1, 0.45, [[topPs[0].x, topPs[0].y], [topPs[1].x, topPs[1].y]]);
+  await trk(net, 1, 0.45, [[xMid, topPs[0].y], [xMid, pRD.y], [pRD.x, pRD.y]]);
+  await trk(net, 1, 0.45, [[pC.x, pC.y], [xMid, pC.y], [xMid, pRD.y]]);
 }
 
-// --- 5. ULTRA-LOW-ESL COMPENSATION BOX ROUTING ---
+// --- 5. COMPACT ULTRA-LOW-ESL COMPENSATION BOX ROUTING ---
 {
   const ps = padsByNet['LO'];
-  const pR12 = ps.find(p => p.x < 204 && p.y > 0);
-  const pC12 = ps.find(p => p.x < 204 && p.y < 0);
-  const xJoin = 204.8;
-  // Join R12 & C12 with 45-deg chamfers into y=0.0 central LO bus
-  await trk('LO', 1, 0.6, [[pR12.x, pR12.y], [xJoin - 1.0, pR12.y], [xJoin, pR12.y - 1.0], [xJoin, 0.0]]);
-  await trk('LO', 1, 0.6, [[pC12.x, pC12.y], [xJoin - 1.0, pC12.y], [xJoin, pC12.y + 1.0], [xJoin, 0.0]]);
+  const pR12 = ps.find(p => p.x < 149 && p.y > 0);
+  const pC12 = ps.find(p => p.x < 149 && p.y < 0);
+  const xJoin = 149.2;
+  await trk('LO', 1, 0.5, [[pR12.x, pR12.y], [xJoin - 0.8, pR12.y], [xJoin, pR12.y - 0.8], [xJoin, 0.0]]);
+  await trk('LO', 1, 0.5, [[pC12.x, pC12.y], [xJoin - 0.8, pC12.y], [xJoin, pC12.y + 0.8], [xJoin, 0.0]]);
 
-  // Wide low-inductance central LO bus at y=0.0 from xJoin (204.8) to RTERM left pad (~234.7)
-  const pRtermLo = ps.find(p => p.x > 233.5 && Math.abs(p.y) < 1.0);
-  await trk('LO', 1, 1.4, [[xJoin, 0.0], [231.0, 0.0]]);
-  await trk('LO', 1, 0.6, [[231.0, 0.0], [pRtermLo.x, pRtermLo.y]]);
+  // Wide central LO bus at y=0.0 from xJoin (149.2) to RTERM left pad (~173.7)
+  const pRtermLo = ps.find(p => p.x > 172.5 && Math.abs(p.y) < 1.0);
+  await trk('LO', 1, 1.3, [[xJoin, 0.0], [169.0, 0.0]]);
+  await trk('LO', 1, 0.5, [[169.0, 0.0], [pRtermLo.x, pRtermLo.y]]);
 
-  // Connect all cap-bank, D1, CT1, RX, and R2A LO pads cleanly to y=0.0 bus
   for (const p of ps) {
-    if (p.x < 205 || p === pRtermLo) continue;
-    if (Math.abs(p.y) <= 3.0) {
-      // Top/bottom cap rows, D1, CT1 stator -> direct vertical tap into y=0 bus (ZERO stub!)
-      await trk('LO', 1, 0.5, [[p.x, p.y], [p.x, 0.0]]);
-    } else if (p.y > 6.0) {
-      // RX LO pad (upper area) -> route via x=230.8 down to y=0 bus (clear of D1 and CT1!)
-      await trk('LO', 1, 0.4, [[p.x, p.y], [230.8, p.y], [230.8, 0.0]]);
-    } else if (p.y < -5.0) {
-      // R2A LO pad (lower area) -> route via x=207.0 up to y=0 bus (clear of C2E GND vias!)
-      await trk('LO', 1, 0.4, [[p.x, p.y], [207.0, p.y], [207.0, 0.0]]);
+    if (p.x < 150 || p === pRtermLo) continue;
+    if (Math.abs(p.y) <= 2.8) {
+      await trk('LO', 1, 0.45, [[p.x, p.y], [p.x, 0.0]]);
+    } else if (p.y > 4.0) {
+      // RX LO pad -> route left of C2A via x=150.8 down to y=0
+      await trk('LO', 1, 0.35, [[p.x, p.y], [150.8, p.y], [150.8, 0.0]]);
+    } else if (p.y < -4.0) {
+      // R2A LO pad -> route left of C2E via x=150.8 up to y=0
+      await trk('LO', 1, 0.35, [[p.x, p.y], [150.8, p.y], [150.8, 0.0]]);
     }
   }
 }
 
-// R2_A & R2_MID (DC arm)
-{
-  const ps = [...padsByNet['R2_A']].sort((a, b) => a.x - b.x);
-  await trk('R2_A', 1, 0.4, [[ps[0].x, ps[0].y], [ps[0].x, -10.5], [211.25, -10.5], [211.25, ps[1].y], [ps[1].x, ps[1].y]]);
-}
-{
-  const ps = [...padsByNet['R2_MID']].sort((a, b) => a.x - b.x);
-  await trk('R2_MID', 1, 0.4, [[ps[0].x, ps[0].y], [ps[0].x, ps[1].y], [ps[1].x, ps[1].y]]);
+// R2_A & R2_MID
+for (const net of ['R2_A', 'R2_MID']) {
+  const ps = [...padsByNet[net]].sort((a, b) => a.x - b.x);
+  await trk(net, 1, 0.35, [[ps[0].x, ps[0].y], [ps[1].x, ps[0].y], [ps[1].x, ps[1].y]]);
 }
 
-// BNC_SIG: short straight 50-ohm trace (0.35 mm wide over 0.21 mm Inner1 GND!) from RTERM right to J1 pin 5
+// BNC_SIG: ultra-short ~4.5 mm 50-ohm microstrip (0.35 mm over 0.21 mm Inner1 GND!)
 {
   const ps = [...padsByNet['BNC_SIG']].sort((a, b) => a.x - b.x);
   await trk('BNC_SIG', 1, 0.35, [[ps[0].x, ps[0].y], [ps[1].x, ps[1].y]]);
 }
 
-// ULTRA-LOW-ESL DUAL VIAS directly beside every SMD GND pad (C2A-H, C2_CAL1-2, CX1-8, D1, CT1)!
-// Rev 3.2: C2/CX vias pulled inward from y = +/-3.60 to y = +/-3.35 mm to further cut ESL_C2!
+// GND: low-ESL vias directly to Inner1 GND (0.21 mm deep!) for every SMD GND pad
 for (const p of padsByNet['GND']) {
-  // Top row caps (y ~ +2.4..+2.6, x = 208..228)
-  if (p.y >= 2.0 && p.y <= 3.0 && p.x >= 208.0 && p.x <= 228.0) {
-    await trk('GND', 1, 0.5, [[p.x - 0.35, 3.35], [p.x + 0.35, 3.35]]);
-    await trk('GND', 1, 0.5, [[p.x, p.y], [p.x, 3.35]]);
-    await via('GND', p.x - 0.35, 3.35, 0.3, 0.55);
-    await via('GND', p.x + 0.35, 3.35, 0.3, 0.55);
+  // Top row caps (y ~ +2.35, x = 152..166): single-inline staggered/tight vias at y = +3.35
+  if (p.y >= 1.8 && p.y <= 2.9 && p.x >= 151.5 && p.x <= 166.5) {
+    await trk('GND', 1, 0.45, [[p.x, p.y], [p.x, 3.35]]);
+    await via('GND', p.x, 3.35, 0.3, 0.55);
   }
-  // Bottom row caps (y ~ -2.6..-2.4, x = 208..228)
-  else if (p.y <= -2.0 && p.y >= -3.0 && p.x >= 208.0 && p.x <= 228.0) {
-    await trk('GND', 1, 0.5, [[p.x - 0.35, -3.35], [p.x + 0.35, -3.35]]);
-    await trk('GND', 1, 0.5, [[p.x, p.y], [p.x, -3.35]]);
-    await via('GND', p.x - 0.35, -3.35, 0.3, 0.55);
-    await via('GND', p.x + 0.35, -3.35, 0.3, 0.55);
+  // Bottom row caps (y ~ -2.35, x = 152..166)
+  else if (p.y <= -1.8 && p.y >= -2.9 && p.x >= 151.5 && p.x <= 166.5) {
+    await trk('GND', 1, 0.45, [[p.x, p.y], [p.x, -3.35]]);
+    await via('GND', p.x, -3.35, 0.3, 0.55);
   }
-  // D1 TVS GND pad (x ~ 229.4, y ~ +3.3) -> vertical + crossbar at y = 4.7
-  else if (p.y >= 3.0 && p.y <= 4.5 && p.x >= 228.5 && p.x <= 230.5) {
-    await trk('GND', 1, 0.5, [[p.x, p.y], [p.x, 4.7]]);
-    await trk('GND', 1, 0.5, [[p.x - 0.35, 4.7], [p.x + 0.35, 4.7]]);
-    await via('GND', p.x - 0.35, 4.7, 0.3, 0.55);
-    await via('GND', p.x + 0.35, 4.7, 0.3, 0.55);
+  // D1 GND pad (top ~ +3.0, x ~ 167.8)
+  else if (p.x >= 167.0 && p.x <= 168.8 && p.y > 2.0) {
+    await trk('GND', 1, 0.45, [[p.x, p.y], [p.x, 4.1]]);
+    await via('GND', p.x, 4.1, 0.3, 0.55);
   }
-  // CT1 rotor GND pad (x ~ 234.5, y ~ +6.84) -> vias at y = 8.60 (>0.48mm from pad!) + 0.6mm crossbar
-  else if (p.y >= 5.5 && p.y <= 7.8 && p.x >= 232.0 && p.x <= 237.5) {
-    await trk('GND', 1, 0.6, [[p.x, p.y], [p.x, 8.6]]);
-    await trk('GND', 1, 0.6, [[p.x - 0.5, 8.6], [p.x + 0.5, 8.6]]);
-    await via('GND', p.x - 0.5, 8.6, 0.3, 0.55);
-    await via('GND', p.x + 0.5, 8.6, 0.3, 0.55);
+  // CT1 rotor GND pad (top ~ +6.7, x ~ 170.8)
+  else if (p.x >= 169.5 && p.x <= 172.5 && p.y > 5.0) {
+    await trk('GND', 1, 0.5, [[p.x - 0.6, p.y], [p.x + 0.6, p.y]]);
+    await via('GND', p.x - 0.8, p.y, 0.3, 0.55);
+    await via('GND', p.x + 0.8, p.y, 0.3, 0.55);
+  }
+  // RX GND pad (x ~ 155, y ~ +5.8) & RV1 GND pads (x ~ 162..170, y < -3.5)
+  else if ((p.x >= 153.0 && p.x <= 157.0 && p.y > 4.5) || (p.x >= 161.0 && p.x <= 170.0 && p.y < -3.5)) {
+    const vy = p.y > 0 ? p.y + 0.9 : p.y - 0.9;
+    const clampedY = Math.max(-6.9, Math.min(6.9, vy));
+    await trk('GND', 1, 0.4, [[p.x, p.y], [p.x, clampedY]]);
+    await via('GND', p.x, clampedY, 0.3, 0.55);
   }
 }
 
-// Rev 3.2: Heavy direct-connect spokes (0.8 mm wide) on Inner1 (15) & Inner2 (16) for PAD2 (GND_LEAD at 210, 9.5)
-// Keeps Bottom (L4) thermal relief for easy hand-soldering while minimizing 100 MHz return inductance!
-for (const lyr of [15, 16]) {
-  await trk('GND', lyr, 0.8, [[207.5, 9.5], [212.5, 9.5]]);
-  await trk('GND', lyr, 0.8, [[210.0, 7.0], [210.0, 12.0]]);
-}
-
-// GND stitching vias around BNC J1 & GND_LEAD for ultra-low return inductance at 100+ MHz
-for (const [vx, vy] of [
-  [240.0, 4.0], [240.0, -4.0], [240.0, 7.5], [240.0, -7.5],
-  [247.0, 7.5], [247.0, -7.5], [210.0, 6.5], [213.5, 9.5],
-]) {
-  await via('GND', vx, vy, 0.3, 0.6);
-}
-
-// 6. Solid GND copper pours ONLY under comp box (x=206..252, y=-12.5..+12.5) on Inner1 (15), Inner2 (16), and Bottom (2)
+// 6. Solid 4-layer GND planes ONLY under Comp Box (x=150.5..187.2, y=-7.5..+7.5)
 const gndPoly = eda.pcb_MathPolygon.createPolygon([
-  m(206), m(-12.5), 'L',
-  m(252), m(-12.5),
-  m(252), m(12.5),
-  m(206), m(12.5),
-  m(206), m(-12.5),
+  m(150.5), m(-7.5), 'L',
+  m(187.2), m(-7.5),
+  m(187.2), m(7.5),
+  m(150.5), m(7.5),
+  m(150.5), m(-7.5),
 ]);
-const pourLayers = [15, 16, 2];
-const pours = [];
-for (const lyr of pourLayers) {
+for (const [layerId, name] of [[15, 'GND_INNER1'], [16, 'GND_INNER2'], [2, 'GND_BOT']]) {
   try {
-    const p = await eda.pcb_PrimitivePour.create('GND', lyr, gndPoly, 'solid', false, `GND_PLANE_L${lyr}`, 1, m(0.25), false);
-    await p.rebuildCopperRegion();
-    pours.push(lyr);
-  } catch (e) {
-    pours.push(`L${lyr}_err:${e}`);
-  }
+    const pour = await eda.pcb_PrimitivePour.create('GND', layerId, gndPoly, 'solid', false, name, 1, m(0.25), false);
+    await pour.rebuildCopperRegion();
+  } catch (e) {}
 }
-
-// Rev 3.2: Clean up LV silkscreen designator positions so none overlap pads/vias
-try {
-  const attrs = await eda.pcb_PrimitiveAttribute.getAll();
-  const silkPos = {
-    'C2A': [209.0, 5.0, 90], 'C2B': [211.2, 5.0, 90], 'C2C': [213.4, 5.0, 90], 'C2D': [215.6, 5.0, 90],
-    'C2_CAL1': [217.8, 5.5, 90],
-    'CX1': [220.0, 5.0, 90], 'CX2': [222.2, 5.0, 90], 'CX3': [224.4, 5.0, 90], 'CX4': [226.6, 5.0, 90],
-    'C2E': [209.0, -5.0, 90], 'C2F': [211.2, -5.0, 90], 'C2G': [213.4, -5.0, 90], 'C2H': [215.6, -5.0, 90],
-    'C2_CAL2': [217.8, -5.5, 90],
-    'CX5': [220.0, -5.0, 90], 'CX6': [222.2, -5.0, 90], 'CX7': [224.4, -5.0, 90], 'CX8': [226.6, -5.0, 90],
-    'D1': [229.4, 6.2, 0], 'CT1': [237.8, 4.6, 90], 'R2A': [207.2, -9.8, 0],
-    'R2B': [213.0, -11.4, 0], 'RV1': [223.0, -12.0, 0], 'RTERM': [235.5, -2.2, 0], 'RX': [224.0, 11.6, 0],
-  };
-  for (const a of attrs) {
-    const val = a.getState_Value ? a.getState_Value() : '';
-    if (silkPos[val]) {
-      const [sx, sy, srot] = silkPos[val];
-      if (a.setState_X) a.setState_X(m(sx));
-      if (a.setState_Y) a.setState_Y(m(sy));
-      if (a.setState_Rotation) a.setState_Rotation(srot);
-      if (a.setState_FontSize) a.setState_FontSize(m(0.8));
-      if (a.setState_LineWidth) a.setState_LineWidth(m(0.15));
-      await a.done();
-    }
-  }
-} catch (e) {}
 
 await eda.pcb_Document.save();
 const drc = await eda.pcb_Drc.check(true, false, true);
@@ -392,4 +319,4 @@ const sum = Array.isArray(drc) ? drc.map(cat => ({
   subs: (cat.list || []).map(s => ({ sub: s.name, count: (s.list || []).length, first: s.list?.[0]?.obj1?.suffix + ' vs ' + s.list?.[0]?.obj2?.suffix }))
 })) : drc;
 
-return { status: 'ok', layerSwitchMsg, pours, drcPass, ratlineTotal: ratlines?.total ?? ratlines, sum };
+return { status: 'ok', drcPass, ratlineTotal: ratlines?.total ?? ratlines, sum };

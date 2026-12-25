@@ -1,0 +1,154 @@
+{
+  "rev3_253x26": {
+    "area_mm2": 6578,
+    "fem": {
+      "V_hv_kV": 15.0,
+      "V_hipot_kV": 22.5,
+      "max_E_air_kV_mm_at_15kV": 1.585,
+      "max_E_air_kV_mm_at_hipot": 2.378,
+      "max_E_potting_kV_mm_at_15kV": 0.679,
+      "max_E_potting_kV_mm_at_hipot": 1.018,
+      "air_breakdown_kV_mm": 3.0,
+      "silicone_breakdown_kV_mm": 18.0,
+      "extracted_Cg_per_stage_pF": [
+        0.3389,
+        0.2993,
+        0.2901,
+        0.2815,
+        0.2788,
+        0.2723,
+        0.2711,
+        0.2672,
+        0.2655,
+        0.257,
+        0.2327,
+        0.1786
+      ],
+      "extracted_Cg_mean_pF": 0.2694,
+      "extracted_Cring_pF": 0.704
+    },
+    "thermal": {
+      "P_dc_at_15kV_W": 1.875,
+      "P_per_resistor_W": 0.1562,
+      "Rth_total_K_per_W": 8.88,
+      "dT_steady_DC_15kV_C": 16.6,
+      "T_internal_at_25C_amb_C": 41.6,
+      "derating_table": {
+        "1kHz": {
+          "V_rms_V": 10606.6,
+          "V_pk_V": 15000.0
+        },
+        "10kHz": {
+          "V_rms_V": 10606.6,
+          "V_pk_V": 15000.0
+        },
+        "100kHz": {
+          "V_rms_V": 10606.6,
+          "V_pk_V": 15000.0
+        },
+        "1MHz": {
+          "V_rms_V": 2396.9,
+          "V_pk_V": 3389.8
+        },
+        "10MHz": {
+          "V_rms_V": 229.8,
+          "V_pk_V": 325.0
+        },
+        "50MHz": {
+          "V_rms_V": 53.5,
+          "V_pk_V": 75.7
+        },
+        "100MHz": {
+          "V_rms_V": 31.8,
+          "V_pk_V": 45.0
+        }
+      }
+    },
+    "spice": {
+      "1000:1": {
+        "Cg_pF": 0.2694,
+        "Cring_pF": 1.0,
+        "C2_cal_pF": 2141.7,
+        "f3db_MHz": 126.152858,
+        "ac_peak_dB": 0.25327471021960374,
+        "flat_dev_dB": 0.25327471021960374,
+        "lf_comp_err_pct": -1.0000668711914169e-07,
+        "ratio_10Hz": 1000.0668994752405,
+        "rise_ns": 2.9749999999999983,
+        "overshoot_pct": 5.476842335709465,
+        "tf_final": 0.999929810795
+      },
+      "2000:1": {
+        "Cg_pF": 0.2694,
+        "Cring_pF": 1.0,
+        "C2_cal_pF": 4422.1,
+        "f3db_MHz": 119.095218,
+        "ac_peak_dB": 0.026947015972748244,
+        "flat_dev_dB": 0.10959384825671803,
+        "lf_comp_err_pct": -1.0000700076353047e-07,
+        "ratio_10Hz": 2000.1398497782964,
+        "rise_ns": 3.0500000000000007,
+        "overshoot_pct": 3.2649340423948203,
+        "tf_final": 0.9999271249
+      }
+    }
+  },
+  "rev4_compact_188x16": {
+    "area_mm2": 3008,
+    "fem_thermal": {
+      "max_E_air_kV_mm_at_15kV": 1.604,
+      "max_E_air_kV_mm_at_hipot": 2.405,
+      "max_E_potting_kV_mm_at_15kV": 0.793,
+      "max_E_potting_kV_mm_at_hipot": 1.189,
+      "extracted_Cg_per_stage_pF": [
+        0.2222,
+        0.2046,
+        0.2196,
+        0.1913,
+        0.2075,
+        0.185,
+        0.2018,
+        0.1749,
+        0.1873,
+        0.1564,
+        0.1423,
+        0.0678
+      ],
+      "extracted_Cg_mean_pF": 0.1801,
+      "extracted_Cring_pF": 0.827,
+      "Rth_total_K_per_W": 11.7,
+      "dT_steady_DC_15kV_C": 21.9,
+      "T_internal_at_25C_amb_C": 46.9
+    },
+    "spice": {
+      "1000:1": {
+        "Cg_pF": 0.1801,
+        "Cring_pF": 1.0,
+        "esl2_nH": 0.09,
+        "C2_cal_pF": 2284.3,
+        "f3db_MHz": 133.628736,
+        "ac_peak_dB": 0.26725898345002186,
+        "flat_dev_dB": 0.26725898345002186,
+        "lf_comp_err_pct": 0.0,
+        "ratio_10Hz": 1000.0563291727971,
+        "rise_ns": 2.8549999999999995,
+        "overshoot_pct": 5.604915949859216,
+        "tf_final": 0.9999418213650002
+      },
+      "2000:1": {
+        "Cg_pF": 0.1801,
+        "Cring_pF": 1.0,
+        "esl2_nH": 0.045,
+        "C2_cal_pF": 4707.0,
+        "f3db_MHz": 126.152858,
+        "ac_peak_dB": 0.0394377927734635,
+        "flat_dev_dB": 0.05411441103567199,
+        "lf_comp_err_pct": 0.0,
+        "ratio_10Hz": 2000.1187210469252,
+        "rise_ns": 2.884999999999999,
+        "overshoot_pct": 3.432227056853477,
+        "tf_final": 0.99993910547
+      }
+    }
+  }
+}

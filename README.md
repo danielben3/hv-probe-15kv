@@ -36,14 +36,13 @@ An open-source passive high-voltage oscilloscope probe **reference design** targ
 
 Files in [`mfg/jlcpcb/`](mfg/jlcpcb/) passed automated EasyEDA Pro DRC (`0` errors, `0` ratlines) and geometric Gerber checks for **experimental prototype fabrication only**:
 
-1. **Gerbers:** `mfg/jlcpcb/hv-probe-15kv_gerber.zip` (`253 × 26 mm`, milled isolation slots — see [`mfg/manufacturing_review.md`](mfg/manufacturing_review.md) for current stackup/Rev details)
-2. **BOM:** `mfg/jlcpcb/hv-probe-15kv_bom.csv` (9 SMD line items: **4 Basic + 5 Extended**, `Rev 3.1`)
-3. **CPL:** `mfg/jlcpcb/hv-probe-15kv_cpl.csv` (50 SMD placements; DNP/THT + `CT1` + `C2H` removed)
+1. **Gerbers:** `mfg/jlcpcb/hv-probe-15kv_gerber.zip` (`188 × 16 mm` straight rectangle, 4-layer `JLC04161H-7628`, `Rev 4 Compact` — `-54%` area vs Rev 3)
+2. **BOM:** `mfg/jlcpcb/hv-probe-15kv_bom.csv` (10 SMD line items: **4 Basic + 6 Extended**, `Rev 4 Compact` incl. `RV1` SMD)
+3. **CPL:** `mfg/jlcpcb/hv-probe-15kv_cpl.csv` (51 SMD placements; DNP/THT + `CT1` + `C2H` removed)
 
 **Rough JLCPCB Prototype Estimate (5 PCBs + 5 SMD boards):** **~$105–$125** (~**$21–$25**/board incl. shipping).
-Builder hand-solders **3 parts AFTER ultrasonic IPA wash of the HV neck** (and is solely responsible for verification):
+Builder hand-solders **only 2 parts AFTER ultrasonic IPA wash of the HV neck** (and is solely responsible for verification):
 - `CT1`: `7–50 pF` trimmer (`Murata TZB4R500AB10R00`, LCSC `C125363` — **do NOT ultrasonically wash**; Pin 1 `+` -> `LO`, Pin 2 `-` rotor -> `GND`)
-- `RV1`: `20 kΩ` multi-turn trimmer (`Bourns 3296W-1-203LF`, LCSC `C34845`)
 - `J1`: `50 Ω` right-angle BNC (`BNC-KYWE-295-W4-N`, LCSC `C41416668`)
 
 ### Known Open Items (Builder Must Verify)
