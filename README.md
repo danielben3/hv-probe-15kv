@@ -37,18 +37,18 @@ An open-source passive high-voltage oscilloscope probe **reference design** targ
 Files in [`mfg/jlcpcb/`](mfg/jlcpcb/) passed automated EasyEDA Pro DRC (`0` errors, `0` ratlines) and geometric Gerber checks for **experimental prototype fabrication only**:
 
 1. **Gerbers:** `mfg/jlcpcb/hv-probe-15kv_gerber.zip` (`253 × 26 mm`, milled isolation slots — see [`mfg/manufacturing_review.md`](mfg/manufacturing_review.md) for current stackup/Rev details)
-2. **BOM:** `mfg/jlcpcb/hv-probe-15kv_bom.csv` (10 SMD line items: **4 Basic + 6 Extended**)
-3. **CPL:** `mfg/jlcpcb/hv-probe-15kv_cpl.csv` (47 SMD placements; DNP/THT parts removed)
+2. **BOM:** `mfg/jlcpcb/hv-probe-15kv_bom.csv` (9 SMD line items: **4 Basic + 5 Extended**, `Rev 3.1`)
+3. **CPL:** `mfg/jlcpcb/hv-probe-15kv_cpl.csv` (50 SMD placements; DNP/THT + `CT1` + `C2H` removed)
 
-**Rough JLCPCB Prototype Estimate (5 PCBs + 5 SMD boards):** **~$109–$128** (~**$22–$26**/board incl. shipping).
-Builder hand-solders **2 THT parts** (and is solely responsible for verification):
+**Rough JLCPCB Prototype Estimate (5 PCBs + 5 SMD boards):** **~$105–$125** (~**$21–$25**/board incl. shipping).
+Builder hand-solders **3 parts AFTER ultrasonic IPA wash of the HV neck** (and is solely responsible for verification):
+- `CT1`: `7–50 pF` trimmer (`Murata TZB4R500AB10R00`, LCSC `C125363` — **do NOT ultrasonically wash**; Pin 1 `+` -> `LO`, Pin 2 `-` rotor -> `GND`)
 - `RV1`: `20 kΩ` multi-turn trimmer (`Bourns 3296W-1-203LF`, LCSC `C34845`)
 - `J1`: `50 Ω` right-angle BNC (`BNC-KYWE-295-W4-N`, LCSC `C41416668`)
 
 ### Known Open Items (Builder Must Verify)
-- Check live stock of `R1–R12` (`C2073549`, `Bourns CHV2512-FX-1005ELF`); substitute an equivalent **2512, 10 MΩ, 1%, 1 W, 3 kV** HV resistor if out of stock.
-- Confirm orientation of `CT1` (`Murata TZB4R500AB10R00`) in the JLCPCB 3D Preview before ordering.
-- Sync `mech/probe_enclosure.py` tube length (`168 mm → 205 mm`) to match final PCB neck length before CNC machining.
+- Check live stock of `R1–R12` (`C4239651`, `Vishay RCV251210M0FKEGAT`) via JLCPCB Global Sourcing if local LCSC stock is 0.
+- In JLCPCB order settings: select 4-layer `JLC04161H-7628` (`1.6 mm`, `1 oz`), **Edge Rails / Tab-Routing only (no V-cut)**, and place `JLCJLCJLCJLC` inside the compensation box only.
 - Consider adding permanent **`DANGER: 15 kV — EXPERIMENTAL / UNCERTIFIED`** silkscreen marking on the PCB/enclosure.
 - **No physical prototype has been built or bench-tested yet.**
 
